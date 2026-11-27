@@ -17,6 +17,20 @@
 main,.foot{position:relative;z-index:1}
 body.bg-grey{background:var(--track-bg)}
 
+/* Cor em pequenos pontos para acompanhar o movimento da página. */
+.hero-copy .label{color:var(--accent-pop)}
+.hero-h em,.mani-p em{color:var(--accent)}
+.hero-cue i{background:linear-gradient(var(--accent-pop),transparent)}
+.hero-widget{border-color:color-mix(in srgb,var(--accent) 38%,transparent)}
+.hero-widget::before{content:"";position:absolute;right:.7rem;top:.85rem;width:.45rem;height:.45rem;border-radius:50%;background:var(--accent-pop)}
+.mq.r1 span{color:color-mix(in srgb,var(--accent) 55%,var(--grey-3))}
+.mani-mark{color:var(--accent)}
+#servicos .sec-head .label::before{content:"";display:inline-block;width:.45rem;height:.45rem;margin-right:.6rem;border-radius:50%;vertical-align:middle;background:var(--accent-pop)}
+.svc-i{border-top-color:var(--accent)}
+.svc-i:nth-child(even){border-top-color:var(--accent-pop)}
+.svc-i>.label{color:var(--accent)}
+.svc-i:nth-child(even)>.label{color:var(--accent-pop)}
+
 /* preloader (sempre escuro) */
 .pre{position:fixed;inset:0;z-index:70;background:#0B0B0C;color:#F2F2EF;display:grid;place-items:center}
 .pre-in{display:grid;justify-items:center;gap:1.4rem}

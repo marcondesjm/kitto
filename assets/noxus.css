@@ -411,3 +411,15 @@ html.sites-lock{overflow:hidden}
 :root[data-theme="light"].hdr-inv .lockup .kitto-logo-dark,:root[data-theme="light"].menu-open .lockup .kitto-logo-dark{display:none}
 :root[data-theme="light"].hdr-inv .lockup .kitto-logo-light,:root[data-theme="light"].menu-open .lockup .kitto-logo-light{display:block}
 
+
+
+/* Acentos de cor e detalhes discretos da identidade. */
+:root{--accent:#c8b7ff;--accent-pop:#d8f58a;--accent-ink:#171224}
+:root[data-theme="light"]{--accent:#6240b0;--accent-pop:#536d16;--accent-ink:#fff}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline-color:var(--accent)}
+.btn{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{box-shadow:0 .45rem 1.5rem color-mix(in srgb,var(--accent) 22%,transparent)}
+.arrow::after{color:var(--accent)}
+.bw{filter:grayscale(.18) contrast(1.03)}
+.card:hover .bw,.t-item:hover .bw,.fan-c:hover .bw,.bw:hover,.hero-widget:hover .bw{filter:none}
