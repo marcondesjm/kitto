@@ -1162,7 +1162,7 @@ async function start(){
     });
     lineMat.color.setHex(P.line); lineMat.opacity = P.lineOp;
     decorativeGlass.color.setHex(t === 'dark' ? 0xF4F8FF : 0xD9E7F2);
-    footN.material = t === 'dark' ? footMaterial : footLightMaterial;
+    footN.material = t === 'dark' ? footLightMaterial : footMaterial;
     themeGD(t);
   }
   applyTheme();
