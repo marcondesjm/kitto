@@ -825,18 +825,18 @@ async function start(){
   /* materiais da natureza-morta: trocam com o tema */
   const PAL = {
     dark: {
-      n:{color:0xEDEDEA, roughness:.3, metalness:0, clearcoat:.6, clearcoatRoughness:.18},
+      n:{color:0xF4F8FF, roughness:.045, metalness:0, clearcoat:1, clearcoatRoughness:.03},
       plinth:{color:0x2B2B2E, roughness:.85, metalness:0, clearcoat:0},
-      oTop:{color:0xDCDDDF, roughness:.16, metalness:1, clearcoat:0},
+      oTop:{color:0xE5F1FF, roughness:.045, metalness:0, clearcoat:1, clearcoatRoughness:.03},
       oBot:{color:0x1B1B1D, roughness:.32, metalness:0, clearcoat:.7},
       sphere:{color:0xBFC0C2, roughness:.22, metalness:.95, clearcoat:0},
       cube:{color:0x3A3A3D, roughness:.8, metalness:0, clearcoat:0},
       line:0xF2F2EF, lineOp:.34
     },
     light: {
-      n:{color:0x141414, roughness:.36, metalness:0, clearcoat:.4, clearcoatRoughness:.35},
+      n:{color:0xD9E7F2, roughness:.06, metalness:0, clearcoat:1, clearcoatRoughness:.03},
       plinth:{color:0xF1F1EE, roughness:.8, metalness:0, clearcoat:0},
-      oTop:{color:0xC4C5C7, roughness:.25, metalness:.95, clearcoat:0},
+      oTop:{color:0xD9E7F2, roughness:.06, metalness:0, clearcoat:1, clearcoatRoughness:.03},
       oBot:{color:0x141414, roughness:.36, metalness:0, clearcoat:.4},
       sphere:{color:0xF6F6F4, roughness:.42, metalness:0, clearcoat:.15},
       cube:{color:0xCFCFCB, roughness:.85, metalness:0, clearcoat:0},
@@ -847,6 +847,10 @@ async function start(){
   ['n', 'plinth', 'oTop', 'oBot', 'sphere', 'cube'].forEach(k => {
     const m = new THREE.MeshPhysicalNodeMaterial();
     m.opacityNode = reveal; m.alphaTest = .5;
+    if (k === 'n' || k === 'oTop'){
+      m.transmission = .92; m.thickness = .65; m.ior = 1.46;
+      m.attenuationColor.setHex(0xDDEBFF); m.attenuationDistance = 4;
+    }
     HM[k] = m;
   });
   const lineMat = new THREE.LineBasicNodeMaterial({transparent:true});
