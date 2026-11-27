@@ -922,7 +922,8 @@ async function start(){
     attenuationColor:0xDDEBFF, attenuationDistance:4,
     emissive:0xB8C7D6, emissiveIntensity:.16
   });
-  const edgeL = new THREE.Mesh(NG, decorativeGlass); const edgeR = new THREE.Mesh(NG, decorativeGlass);
+  const edgeC = oTop.clone(); edgeC.center();
+  const edgeL = new THREE.Mesh(NG, decorativeGlass); const edgeR = new THREE.Mesh(edgeC, decorativeGlass);
   edgeL.userData.el = document.querySelector('[data-edge="l"]'); edgeR.userData.el = document.querySelector('[data-edge="r"]');
   const footN = new THREE.Mesh(NG, decorativeGlass); footN.userData.el = document.querySelector('[data-foot-slot]');
   scene.add(edgeL, edgeR, footN);
