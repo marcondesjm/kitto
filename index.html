@@ -10,6 +10,35 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&display=swap">
 <link rel="stylesheet" href="assets/noxus.css">
 <link rel="icon" href="assets/brand/kitto-symbol.png" type="image/png">
+<script>
+/* A apresentação mantém os visitantes na página inicial. */
+(() => {
+  function disableOffPageLinks(root){
+    const links = root.matches?.('a[href]') ? [root] : root.querySelectorAll?.('a[href]') || [];
+    for (const link of links){
+      const href = link.getAttribute('href');
+      if (href && !href.startsWith('#')){
+        link.dataset.savedHref = href;
+        link.removeAttribute('href');
+        link.removeAttribute('target');
+        link.setAttribute('aria-disabled', 'true');
+      }
+    }
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    disableOffPageLinks(document);
+    new MutationObserver(records => records.forEach(record => record.addedNodes.forEach(node => {
+      if (node.nodeType === 1) disableOffPageLinks(node);
+    }))).observe(document.body, {childList:true, subtree:true});
+  });
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href]');
+    if (link && !link.getAttribute('href').startsWith('#')){
+      event.preventDefault(); event.stopImmediatePropagation();
+    }
+  }, true);
+})();
+</script>
 <script>try{if(localStorage.getItem('nx-theme')==='light')document.documentElement.setAttribute('data-theme','light');if(sessionStorage.getItem('nx-nav'))document.documentElement.classList.add('enter','skip-pre')}catch(e){}</script>
 <style>
 #bg,#trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
