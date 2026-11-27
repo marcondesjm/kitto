@@ -956,7 +956,11 @@ async function start(){
   const edgeL = new THREE.Mesh(NG, decorativeGlass); const edgeR = new THREE.Mesh(edgeC, decorativeGlass);
   edgeL.userData.el = document.querySelector('[data-edge="l"]'); edgeR.userData.el = document.querySelector('[data-edge="r"]');
   const footMaterial = decorativeGlass.clone();
-  const footLightMaterial = new THREE.MeshBasicNodeMaterial({color:0x303034});
+  const footLightMaterial = new THREE.MeshPhysicalNodeMaterial({
+    color:0x34383E, roughness:.12, metalness:.35, clearcoat:1,
+    clearcoatRoughness:.04, transmission:.24, thickness:.8, ior:1.5,
+    attenuationColor:0x59616B, attenuationDistance:2
+  });
   const footN = new THREE.Mesh(NG, footMaterial); footN.userData.el = document.querySelector('[data-foot-slot]');
   scene.add(edgeL, edgeR, footN);
 
