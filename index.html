@@ -955,7 +955,8 @@ async function start(){
   const edgeC = oTop.clone(); edgeC.center();
   const edgeL = new THREE.Mesh(NG, decorativeGlass); const edgeR = new THREE.Mesh(edgeC, decorativeGlass);
   edgeL.userData.el = document.querySelector('[data-edge="l"]'); edgeR.userData.el = document.querySelector('[data-edge="r"]');
-  const footN = new THREE.Mesh(NG, decorativeGlass); footN.userData.el = document.querySelector('[data-foot-slot]');
+  const footMaterial = decorativeGlass.clone();
+  const footN = new THREE.Mesh(NG, footMaterial); footN.userData.el = document.querySelector('[data-foot-slot]');
   scene.add(edgeL, edgeR, footN);
 
   /* design gráfico: a caneta desenha uma curva bézier (âncoras e alças), com leque de cores, esquadro e marca de registro */
@@ -1160,6 +1161,9 @@ async function start(){
     });
     lineMat.color.setHex(P.line); lineMat.opacity = P.lineOp;
     decorativeGlass.color.setHex(t === 'dark' ? 0xF4F8FF : 0xD9E7F2);
+    footMaterial.color.setHex(t === 'dark' ? 0xF4F8FF : 0x33363A);
+    footMaterial.emissive.setHex(t === 'dark' ? 0xB8C7D6 : 0x000000);
+    footMaterial.transmission = t === 'dark' ? .48 : .08;
     themeGD(t);
   }
   applyTheme();
