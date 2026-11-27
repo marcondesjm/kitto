@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kitto Creative · Agência digital em São Paulo, BR</title>
-<meta name="description" content="Kitto Creative: marcas, sites imersivos, motion e o Modality. São Paulo, BR.">
+<meta name="description" content="Kitto Creative: marcas, sites imersivos e motion. São Paulo, BR.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&display=swap">
@@ -31,6 +31,7 @@
       if (node.nodeType === 1) disableOffPageLinks(node);
     }))).observe(document.body, {childList:true, subtree:true});
   });
+  document.addEventListener('contextmenu', event => event.preventDefault());
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a[href]');
     if (link && !link.getAttribute('href').startsWith('#')){
