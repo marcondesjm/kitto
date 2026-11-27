@@ -956,6 +956,7 @@ async function start(){
   const edgeL = new THREE.Mesh(NG, decorativeGlass); const edgeR = new THREE.Mesh(edgeC, decorativeGlass);
   edgeL.userData.el = document.querySelector('[data-edge="l"]'); edgeR.userData.el = document.querySelector('[data-edge="r"]');
   const footMaterial = decorativeGlass.clone();
+  const footLightMaterial = new THREE.MeshStandardNodeMaterial({color:0x25272B, roughness:.4, metalness:.15});
   const footN = new THREE.Mesh(NG, footMaterial); footN.userData.el = document.querySelector('[data-foot-slot]');
   scene.add(edgeL, edgeR, footN);
 
@@ -1161,9 +1162,7 @@ async function start(){
     });
     lineMat.color.setHex(P.line); lineMat.opacity = P.lineOp;
     decorativeGlass.color.setHex(t === 'dark' ? 0xF4F8FF : 0xD9E7F2);
-    footMaterial.color.setHex(t === 'dark' ? 0xF4F8FF : 0x33363A);
-    footMaterial.emissive.setHex(t === 'dark' ? 0xB8C7D6 : 0x000000);
-    footMaterial.transmission = t === 'dark' ? .48 : .08;
+    footN.material = t === 'dark' ? footMaterial : footLightMaterial;
     themeGD(t);
   }
   applyTheme();
