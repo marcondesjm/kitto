@@ -470,21 +470,13 @@ html.gl-on .foot-n{visibility:hidden}
   }
   sizeMask();
 
-  /* linhas topográficas (marching squares sobre ruído) */
+  /* Globo de linhas no fundo, com rotação suave. */
   const bg = document.getElementById('bg'), bctx = bg.getContext('2d');
-  const hash = (x, y) => { const h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return h - Math.floor(h); };
-  const vn = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf), a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
-  const fbm = (x, y) => { let s = 0, a = .5; for (let i = 0; i < 4; i++){ s += a * vn(x, y); x *= 2.03; y *= 2.03; a *= .5; } return s; };
-  const SEG = {1:[['l','b']],2:[['b','r']],3:[['l','r']],4:[['t','r']],5:[['l','t'],['b','r']],6:[['t','b']],7:[['l','t']],8:[['l','t']],9:[['t','b']],10:[['t','r'],['l','b']],11:[['t','r']],12:[['l','r']],13:[['b','r']],14:[['l','b']]};
-  /* topografia viva: o campo de ruído se deforma devagar e as linhas acendem perto do cursor */
-  const TOPO = {cell:14, levels:11, w:0, h:0, cols:0, rows:0, f:null, d:1, ink:'242,242,239', gx:-9999, gy:-9999, frame:0};
+  const TOPO = {w:0, h:0, d:1, ink:'242,242,239', frame:0};
   function topoSize(){
     TOPO.d = Math.min(devicePixelRatio || 1, 1.5);
-    TOPO.cell = innerWidth < 768 ? 18 : 14;
     TOPO.w = innerWidth; TOPO.h = innerHeight;
     bg.width = TOPO.w * TOPO.d; bg.height = TOPO.h * TOPO.d;
-    TOPO.cols = Math.ceil(TOPO.w / TOPO.cell) + 1; TOPO.rows = Math.ceil(TOPO.h / TOPO.cell) + 1;
-    TOPO.f = new Float32Array(TOPO.cols * TOPO.rows);
   }
   function topoInk(){
     const c = getComputedStyle(document.documentElement).getPropertyValue('--black').trim();
@@ -492,58 +484,31 @@ html.gl-on .foot-n{visibility:hidden}
     if (m){ const n = parseInt(m[1], 16); TOPO.ink = [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(','); }
   }
   function topo(t){
-    const {cell, cols, rows, f, d} = TOPO, k = cell * .0021;
-    const tt = reduce ? 0 : t * .00003;
-    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++){
-      const x = i * k, y = j * k;
-      const warp = vn(x * .7 + tt * 1.3 + 31.7, y * .7 - tt + 12.9);
-      f[j * cols + i] = fbm(x + 11.3 + tt * .8 + warp * .35, y + 4.1 - tt * .5 + warp * .25);
-    }
+    const {w, h, d, ink} = TOPO;
     bctx.setTransform(d, 0, 0, d, 0, 0);
-    bctx.clearRect(0, 0, TOPO.w, TOPO.h);
+    bctx.clearRect(0, 0, w, h);
+    const radius = Math.min(w * .43, h * .58), cx = w * .5, cy = h * .5;
+    const rotation = reduce ? 0 : t * .00008, tilt = -.23;
+    const project = (lat, lon) => {
+      const x = Math.cos(lat) * Math.sin(lon + rotation);
+      const z = Math.cos(lat) * Math.cos(lon + rotation);
+      const y = Math.sin(lat) * Math.cos(tilt) - z * Math.sin(tilt);
+      return [cx + radius * x, cy - radius * y];
+    };
     const path = new Path2D();
-    for (let L = 0; L < TOPO.levels; L++){
-      const lev = .24 + L * .045;
-      for (let j = 0; j < rows - 1; j++){
-        const y0 = j * cell, r0 = j * cols, r1 = r0 + cols;
-        for (let i = 0; i < cols - 1; i++){
-          const tl = f[r0 + i], tr = f[r0 + i + 1], bl = f[r1 + i], br = f[r1 + i + 1];
-          const c = (tl > lev) * 8 + (tr > lev) * 4 + (br > lev) * 2 + (bl > lev);
-          if (c === 0 || c === 15) continue;
-          const x0 = i * cell;
-          const tX = x0 + cell * (lev - tl) / (tr - tl), rY = y0 + cell * (lev - tr) / (br - tr);
-          const bX = x0 + cell * (lev - bl) / (br - bl), lY = y0 + cell * (lev - tl) / (bl - tl);
-          const y1 = y0 + cell, x1 = x0 + cell;
-          switch (c){
-            case 1: case 14: path.moveTo(x0, lY); path.lineTo(bX, y1); break;
-            case 2: case 13: path.moveTo(bX, y1); path.lineTo(x1, rY); break;
-            case 3: case 12: path.moveTo(x0, lY); path.lineTo(x1, rY); break;
-            case 4: case 11: path.moveTo(tX, y0); path.lineTo(x1, rY); break;
-            case 5: path.moveTo(x0, lY); path.lineTo(tX, y0); path.moveTo(bX, y1); path.lineTo(x1, rY); break;
-            case 6: case 9: path.moveTo(tX, y0); path.lineTo(bX, y1); break;
-            case 7: case 8: path.moveTo(x0, lY); path.lineTo(tX, y0); break;
-            case 10: path.moveTo(tX, y0); path.lineTo(x1, rY); path.moveTo(x0, lY); path.lineTo(bX, y1); break;
-          }
-        }
+    const curve = (latitude, value) => {
+      for (let i = 0; i <= 120; i++){
+        const angle = -Math.PI + i * Math.PI * 2 / 120;
+        const point = latitude ? project(value, angle) : project(angle / 2, value);
+        if (i === 0) path.moveTo(...point); else path.lineTo(...point);
       }
-    }
-    bctx.lineWidth = 1;
-    bctx.strokeStyle = 'rgba(' + TOPO.ink + ',.07)';
-    bctx.stroke(path);
-    if (TOPO.gx > -1000){
-      const R = Math.max(220, Math.min(TOPO.w, TOPO.h) * .3);
-      const g = bctx.createRadialGradient(TOPO.gx, TOPO.gy, 0, TOPO.gx, TOPO.gy, R);
-      g.addColorStop(0, 'rgba(' + TOPO.ink + ',.42)');
-      g.addColorStop(.45, 'rgba(' + TOPO.ink + ',.14)');
-      g.addColorStop(1, 'rgba(' + TOPO.ink + ',0)');
-      bctx.strokeStyle = g; bctx.lineWidth = 1.15;
-      bctx.stroke(path);
-    }
+    };
+    for (let i = -5; i <= 5; i++) curve(true, i * Math.PI / 12);
+    for (let i = 0; i < 12; i++) curve(false, i * Math.PI / 6);
+    path.moveTo(cx + radius, cy); path.arc(cx, cy, radius, 0, Math.PI * 2);
+    bctx.lineWidth = 1; bctx.strokeStyle = 'rgba(' + ink + ',.14)'; bctx.stroke(path);
   }
-  function topoFrame(t){
-    if (P.last > 0){ TOPO.gx += ((TOPO.gx < -1000 ? P.x : P.x) - TOPO.gx) * (TOPO.gx < -1000 ? 1 : .12); TOPO.gy += (P.y - TOPO.gy) * (TOPO.gy < -1000 ? 1 : .12); }
-    if (TOPO.frame++ % (TOPO.cell > 14 ? 3 : 2) === 0 || reduce) topo(t);
-  }
+  function topoFrame(t){ if (TOPO.frame++ % 2 === 0 || reduce) topo(t); }
   topoSize(); topoInk(); topo(0);
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { topoSize(); topo(performance.now()); sizeMask(); }, 180); });
   addEventListener('nx-theme', () => requestAnimationFrame(() => { topoInk(); topo(performance.now()); }));
