@@ -483,6 +483,14 @@ html.gl-on .foot-n{visibility:hidden}
     const m = c.match(/^#?([0-9a-f]{6})$/i);
     if (m){ const n = parseInt(m[1], 16); TOPO.ink = [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(','); }
   }
+  let countryBorders = [];
+  fetch('assets/countries.geojson').then(r => r.ok ? r.json() : Promise.reject()).then(data => {
+    countryBorders = data.features.flatMap(feature => {
+      const geometry = feature.geometry;
+      return geometry.type === 'Polygon' ? geometry.coordinates : geometry.type === 'MultiPolygon' ? geometry.coordinates.flat() : [];
+    });
+    topo(performance.now());
+  }).catch(() => {});
   function topo(t){
     const {w, h, d, ink} = TOPO;
     bctx.setTransform(d, 0, 0, d, 0, 0);
@@ -493,20 +501,32 @@ html.gl-on .foot-n{visibility:hidden}
       const x = Math.cos(lat) * Math.sin(lon + rotation);
       const z = Math.cos(lat) * Math.cos(lon + rotation);
       const y = Math.sin(lat) * Math.cos(tilt) - z * Math.sin(tilt);
-      return [cx + radius * x, cy - radius * y];
+      const depth = Math.sin(lat) * Math.sin(tilt) + z * Math.cos(tilt);
+      return [cx + radius * x, cy - radius * y, depth];
     };
     const path = new Path2D();
     const curve = (latitude, value) => {
       for (let i = 0; i <= 120; i++){
         const angle = -Math.PI + i * Math.PI * 2 / 120;
         const point = latitude ? project(value, angle) : project(angle / 2, value);
-        if (i === 0) path.moveTo(...point); else path.lineTo(...point);
+        if (i === 0) path.moveTo(point[0], point[1]); else path.lineTo(point[0], point[1]);
       }
     };
     for (let i = -5; i <= 5; i++) curve(true, i * Math.PI / 12);
     for (let i = 0; i < 12; i++) curve(false, i * Math.PI / 6);
     path.moveTo(cx + radius, cy); path.arc(cx, cy, radius, 0, Math.PI * 2);
-    bctx.lineWidth = 1; bctx.strokeStyle = 'rgba(' + ink + ',.14)'; bctx.stroke(path);
+    bctx.lineWidth = 1; bctx.strokeStyle = 'rgba(' + ink + ',.10)'; bctx.stroke(path);
+    const borders = new Path2D();
+    for (const ring of countryBorders){
+      let drawing = false;
+      for (const point of ring){
+        const projected = project(point[1] * Math.PI / 180, point[0] * Math.PI / 180);
+        if (projected[2] <= 0){ drawing = false; continue; }
+        if (drawing) borders.lineTo(projected[0], projected[1]);
+        else { borders.moveTo(projected[0], projected[1]); drawing = true; }
+      }
+    }
+    bctx.lineWidth = 1.1; bctx.strokeStyle = 'rgba(' + ink + ',.42)'; bctx.stroke(borders);
   }
   function topoFrame(t){ if (TOPO.frame++ % 2 === 0 || reduce) topo(t); }
   topoSize(); topoInk(); topo(0);
