@@ -916,9 +916,15 @@ async function start(){
     scene.add(m); return m;
   });
 
-  const edgeL = new THREE.Mesh(NG, MATS[5]); const edgeR = new THREE.Mesh(NG, MATS[2]);
+  const decorativeGlass = new THREE.MeshPhysicalNodeMaterial({
+    color:0xF4F8FF, roughness:.045, metalness:0, clearcoat:1,
+    clearcoatRoughness:.03, transmission:.48, thickness:.65, ior:1.46,
+    attenuationColor:0xDDEBFF, attenuationDistance:4,
+    emissive:0xB8C7D6, emissiveIntensity:.16
+  });
+  const edgeL = new THREE.Mesh(NG, decorativeGlass); const edgeR = new THREE.Mesh(NG, decorativeGlass);
   edgeL.userData.el = document.querySelector('[data-edge="l"]'); edgeR.userData.el = document.querySelector('[data-edge="r"]');
-  const footN = new THREE.Mesh(NG, MATS[0]); footN.userData.el = document.querySelector('[data-foot-slot]');
+  const footN = new THREE.Mesh(NG, decorativeGlass); footN.userData.el = document.querySelector('[data-foot-slot]');
   scene.add(edgeL, edgeR, footN);
 
   /* design gráfico: a caneta desenha uma curva bézier (âncoras e alças), com leque de cores, esquadro e marca de registro */
@@ -1122,9 +1128,7 @@ async function start(){
       m.clearcoatRoughness = p.clearcoatRoughness !== undefined ? p.clearcoatRoughness : .3;
     });
     lineMat.color.setHex(P.line); lineMat.opacity = P.lineOp;
-    edgeL.material = t === 'dark' ? MATS[5] : MATS[0];
-    edgeR.material = t === 'dark' ? MATS[2] : MATS[5];
-    footN.material = t === 'dark' ? MATS[0] : MATS[5];
+    decorativeGlass.color.setHex(t === 'dark' ? 0xF4F8FF : 0xD9E7F2);
     themeGD(t);
   }
   applyTheme();
