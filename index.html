@@ -848,7 +848,8 @@ async function start(){
     const m = new THREE.MeshPhysicalNodeMaterial();
     m.opacityNode = reveal; m.alphaTest = .5;
     if (k === 'n' || k === 'oTop'){
-      m.transmission = .92; m.thickness = .65; m.ior = 1.46;
+      m.transmission = k === 'n' ? .48 : .92; m.thickness = .65; m.ior = 1.46;
+      if (k === 'n'){ m.emissive.setHex(0xB8C7D6); m.emissiveIntensity = .16; }
       m.attenuationColor.setHex(0xDDEBFF); m.attenuationDistance = 4;
     }
     HM[k] = m;
