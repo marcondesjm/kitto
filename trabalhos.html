@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trabalhos · Kitto Creative</title>
+<meta name="description" content="Arquivo de projetos da Kitto Creative: direção de arte, social media, motion, UI/UX e mídia offline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/noxus.css">
+<link rel="icon" href="assets/brand/kitto-symbol.png" type="image/png">
+<script>try{if(localStorage.getItem('nx-theme')==='light')document.documentElement.setAttribute('data-theme','light');if(sessionStorage.getItem('nx-nav'))document.documentElement.classList.add('enter')}catch(e){}</script>
+<style>
+.page-h{padding-block:clamp(56px,7vw,104px) 56px}
+.page-h .sec-body{display:grid;gap:24px}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:20px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:48px}
+.view{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--white)}
+.view button{font:inherit;font-size:13px;padding:6px 14px;border:0;border-radius:999px;background:transparent;color:var(--mute);cursor:pointer}
+.view button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.card.off{display:none}
+.tbl tr.off{display:none}
+.tbl td.n{font-weight:500}
+.credit{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.empty{padding:40px 0;color:var(--mute)}
+.cta-band .grid{align-items:end;row-gap:32px}
+.cta-band .h2{grid-column:1/8}
+.cta-band .btn-row{grid-column:9/13;justify-content:flex-end}
+@media (max-width:980px){.cta-band .h2,.cta-band .btn-row{grid-column:1/-1;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header class="site-h">
+  <div class="container">
+    <a class="brand" href="index.html"><i aria-hidden="true"></i>Kitto Creative</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="trabalhos.html" aria-current="page">Trabalhos</a>
+      <a href="index.html#servicos">Serviços</a>
+      <a href="modality.html">Modality</a>
+      <a href="sobre.html">Sobre</a><a href="equipe.html">Equipe</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+    <div class="h-right">
+      <a class="btn" href="contato.html">Iniciar projeto</a>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+  <nav class="m-nav container" aria-label="Menu">
+    <a href="trabalhos.html">Trabalhos</a><a href="index.html#servicos">Serviços</a><a href="modality.html">Modality</a><a href="sobre.html">Sobre</a><a href="equipe.html">Equipe</a><a href="contato.html">Contato</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-h">
+    <div class="container grid">
+      <div class="sec-label"><span class="label">Trabalhos</span></div>
+      <div class="sec-body">
+        <h1 class="display">Arquivo de <em>projetos</em></h1>
+        <p class="lead">Sites, motion, direção de arte, social media, UI/UX e mídia offline. Cada case mostra o processo, as entregas e as peças.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sites-sec" id="sites" data-sites="all" aria-label="Sites feitos pela Kitto">
+    <div class="sites-stick">
+      <canvas class="sites-gl" aria-hidden="true"></canvas>
+      <div class="sites-ui">
+        <div class="sites-head">
+          <span class="label">Sites · feitos pela Kitto</span>
+          <h2 class="h2">Sites <em>imersivos,</em><br>do traço ao pixel</h2>
+          <p class="small" style="max-width:24rem">Role para navegar por cada site como ele é: o desenho, a cor, a rolagem de verdade e o código que dá volume a tudo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-bottom:var(--sec)">
+    <div class="container">
+      <div class="controls">
+        <div class="chips" role="group" aria-label="Filtrar por área">
+          <button class="chip" type="button" data-f="all" aria-pressed="true">Todos</button>
+          <button class="chip" type="button" data-f="motion" aria-pressed="false">Motion</button>
+          <button class="chip" type="button" data-f="branding" aria-pressed="false">Branding</button>
+          <button class="chip" type="button" data-f="social" aria-pressed="false">Social</button>
+          <button class="chip" type="button" data-f="ui" aria-pressed="false">UI/UX</button>
+          <button class="chip" type="button" data-f="offline" aria-pressed="false">Offline</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <span class="label" id="count">13 projetos</span>
+          <div class="view" role="group" aria-label="Visualização">
+            <button type="button" data-v="grid" aria-pressed="true">Grade</button>
+            <button type="button" data-v="list" aria-pressed="false">Lista</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards three" id="gridView"></div>
+      <div class="tbl-wrap" id="listView" hidden>
+        <table class="tbl">
+          <thead><tr><th scope="col">Projeto</th><th scope="col">Entrega</th><th scope="col">Área</th><th scope="col">Setor</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="credit">
+        <span class="label">Trabalhos de Renan Lima, inclusive com o time da Cortex Marketing e em agências anteriores</span>
+        <span class="label">Créditos indicados em cada case</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark cta-band">
+    <div class="container grid">
+      <h2 class="h2">Quer ver o seu projeto nesta lista?</h2>
+      <div class="btn-row"><a class="btn" href="contato.html">Iniciar projeto</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-f">
+  <div class="container">
+    <div class="f-top">
+      <div class="f-brand"><a class="brand" href="index.html" style="color:#fff"><i aria-hidden="true" style="background:#fff"></i>Kitto Creative</a><p>Agência digital de São Paulo, BR. Marcas, sites imersivos, motion e o Modality.</p></div>
+      <div class="f-col"><span class="label">Páginas</span><a href="trabalhos.html">Trabalhos</a><a href="modality.html">Modality</a><a href="sobre.html">Sobre</a><a href="equipe.html">Equipe</a><a href="contato.html">Contato</a></div>
+      <div class="f-col"><span class="label">Redes</span><a href="#top">Instagram</a><a href="#top">LinkedIn</a><a href="#top">Behance</a></div>
+      <div class="f-col"><span class="label">Salvador</span><span><span data-clock>--:--</span> BRT</span><span>Entre em contato</span></div>
+    </div>
+    <div class="f-bot label"><span>© 2026 Kitto Creative</span><span>Trabalhos</span><span>Protótipo · conteúdo de exemplo</span></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/brand/brand.js"></script>
+<script src="assets/cases.js"></script>
+<script>
+(function(){
+  const AREA = {motion:'Motion', social:'Social', ui:'UI/UX', offline:'Offline', branding:'Branding'};
+  const P = window.NX_CASES.map(c => ({n:c.name, slug:c.slug, e:c.deliverables.slice(0, 3).join(', '), a:c.areas.map(x => AREA[x]).join(' · '), s:c.sector, f:c.areas.join(' '), cover:c.cover, tag:c.tag}));
+  const grid = document.getElementById('gridView'), tbody = document.getElementById('tbody');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  P.forEach(p => {
+    grid.insertAdjacentHTML('beforeend',
+      `<a class="card rv" href="case.html#${p.slug}" data-f="${p.f}"><div class="cover">${window.NX_MEDIA(Object.assign({c:p.n}, p.cover), 'media bw')}<span class="label">${esc(p.tag)}</span></div>` +
+      `<div class="card-meta"><span class="h3">${esc(p.n)}</span><span class="label">${esc(p.s)}</span></div><p class="small" style="margin-top:-6px">${esc(p.e)}</p></a>`);
+    tbody.insertAdjacentHTML('beforeend', `<tr data-f="${p.f}"><td class="n"><a href="case.html#${p.slug}">${esc(p.n)}</a></td><td>${esc(p.e)}</td><td class="mute">${esc(p.a)}</td><td class="mute">${esc(p.s)}</td></tr>`);
+  });
+  const areaParam = (location.search.match(/[?&]area=(\w+)/) || [])[1];
+  setTimeout(() => { if (areaParam){ const b = document.querySelector('.chip[data-f="' + areaParam + '"]'); if (b) b.click(); } }, 0);
+
+  const count = document.getElementById('count');
+  document.querySelectorAll('[data-f].chip').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-f].chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const f = b.dataset.f; let n = 0;
+    document.querySelectorAll('#gridView .card, #tbody tr').forEach(el => {
+      const on = f === 'all' || el.dataset.f.split(' ').includes(f);
+      el.classList.toggle('off', !on);
+      if (on && el.tagName === 'A'){ n++; el.classList.add('in'); }
+    });
+    count.textContent = n + (n === 1 ? ' projeto' : ' projetos');
+  }));
+
+  const gv = document.getElementById('gridView'), lv = document.getElementById('listView');
+  const setView = v => {
+    document.querySelectorAll('.view button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    gv.hidden = v !== 'grid'; lv.hidden = v !== 'list';
+    try { localStorage.setItem('noxus-view', v); } catch (e) {}
+  };
+  document.querySelectorAll('.view button').forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
+  try { const v = localStorage.getItem('noxus-view'); if (v === 'list' || v === 'grid') setView(v); } catch (e) {}
+})();
+</script>
+<script src="assets/noxus.js"></script>
+<script src="assets/sites.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.webgpu.js",
+  "three/webgpu": "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.webgpu.js",
+  "three/tsl": "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.tsl.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.171.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="assets/sites3d.js"></script>
+</body>
+</html>

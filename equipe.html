@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Equipe · Kitto Creative</title>
+<meta name="description" content="Quem faz a Kitto Creative: o time de direção de arte, social media, motion e produto, em São Paulo, BR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/noxus.css">
+<link rel="icon" href="assets/brand/kitto-symbol.png" type="image/png">
+<script>try{if(localStorage.getItem('nx-theme')==='light')document.documentElement.setAttribute('data-theme','light');if(sessionStorage.getItem('nx-nav'))document.documentElement.classList.add('enter')}catch(e){}
+/* palco 3D só onde há WebGPU ou WebGL 2; sem isso a página usa a grade */
+try{var c=document.createElement('canvas');if(('gpu' in navigator)||c.getContext('webgl2'))document.documentElement.classList.add('team-3d')}catch(e){}</script>
+<style>
+.page-h{padding-block:clamp(56px,7vw,104px) 3.5rem}
+.page-h .sec-body{display:grid;gap:1.5rem}
+
+/* ---------- palco 3D ---------- */
+.stage{position:relative;height:100vh;height:100svh;min-height:34rem;overflow:hidden;display:none}
+html.team-3d .stage{display:block}
+html.team-3d .page-h,html.team-3d #lista{display:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;outline:none}
+.stage canvas.hov{cursor:pointer}
+.stage canvas.drag{cursor:grabbing}
+.st-ui{position:absolute;inset:0;pointer-events:none;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;gap:1.2rem;padding:calc(6.6rem + env(safe-area-inset-top,0px)) max(var(--pad),env(safe-area-inset-right,0px)) calc(1.8rem + env(safe-area-inset-bottom,0px)) max(var(--pad),env(safe-area-inset-left,0px))}
+.st-ui>*{pointer-events:auto}
+.st-head{grid-column:1;grid-row:1;display:grid;gap:.8rem;align-content:start;max-width:30rem;transition:opacity .6s var(--ease)}
+.st-head .display{font-size:clamp(2.2rem,4.2vw,3.9rem)}
+.st-head p{color:var(--grey-4);max-width:24rem}
+.st-modes{grid-column:2;grid-row:1;align-self:start;display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--paper) 78%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.st-modes button{font:inherit;font-size:var(--t-small);padding:.55rem 1rem;min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--grey-4);cursor:pointer;transition:background-color .4s var(--ease),color .4s var(--ease)}
+.st-modes button:hover{color:var(--black)}
+.st-modes button[aria-pressed="true"]{background:var(--black);color:var(--paper)}
+.st-bottom{grid-column:1/-1;grid-row:3;display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem}
+.st-roster{display:flex;gap:.5rem;flex-wrap:wrap;max-width:60%}
+.st-roster button{display:flex;align-items:center;gap:.6rem;padding:.3rem .95rem .3rem .3rem;min-height:44px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--paper) 78%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--black);font:inherit;font-size:var(--t-small);cursor:pointer;transition:border-color .4s var(--ease)}
+.st-roster button:hover,.st-roster button[aria-pressed="true"]{border-color:var(--black)}
+.st-roster .av{position:relative;width:2.1rem;height:2.1rem;border-radius:50%;overflow:hidden;background:var(--grey-1);display:grid;place-items:center;font-family:var(--serif);font-size:1.15rem;color:var(--grey-3);flex:none}
+.st-roster .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1)}
+.st-roster button[aria-pressed="true"] .av img{filter:none}
+.st-roster .n{font-variant-numeric:tabular-nums;color:var(--grey-4)}
+.st-focus{display:grid;gap:.55rem;justify-items:end;text-align:right;min-width:16rem;opacity:0;transform:translateY(.8rem);pointer-events:none;transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.stage.focused .st-focus{opacity:1;transform:none;pointer-events:auto}
+.st-focus b{font-size:clamp(1.3rem,2vw,1.8rem);text-transform:uppercase;font-weight:800;letter-spacing:-.03em;line-height:1}
+.st-focus .r{color:var(--grey-4)}
+.st-focus .btn-row{justify-content:flex-end}
+.st-focus .btn,.st-focus .btn-o{min-height:44px}
+.st-x{position:absolute;right:max(var(--pad),env(safe-area-inset-right,0px));top:calc(6.6rem + env(safe-area-inset-top,0px));width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 78%,transparent);color:var(--black);font:inherit;font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+.stage.focused .st-x{opacity:1;pointer-events:auto}
+.stage.focused .st-modes{opacity:0;pointer-events:none}
+.st-modes{transition:opacity .5s var(--ease)}
+.st-hint{position:absolute;left:50%;bottom:calc(1.9rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);white-space:nowrap;pointer-events:none;transition:opacity .5s var(--ease)}
+.stage.focused .st-hint{opacity:0}
+.st-load{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .8s var(--ease)}
+.stage.ready .st-load{opacity:0}
+.st-load i{width:2.4rem;height:2rem;color:var(--grey-3);animation:stp 1.4s var(--ease) infinite alternate}
+@keyframes stp{to{opacity:.25;transform:scale(.92)}}
+
+/* ---------- grade (sem 3D) ---------- */
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3rem var(--gap)}
+@media (max-width:1199px){.team{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mem{display:grid;gap:.9rem;text-decoration:none;color:inherit;outline-offset:6px}
+.mem-pic{position:relative;aspect-ratio:4/5;border-radius:var(--radius-s);overflow:hidden;background:var(--grey-1)}
+.mem-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.mem:hover .bw,.mem.on .bw,.mem:focus-visible .bw{filter:none}
+.mem-mono{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:clamp(5rem,11vw,10rem);line-height:1;color:var(--grey-3);background:repeating-linear-gradient(0deg,transparent 0 23px,var(--line) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,var(--line) 23px 24px),var(--grey-1)}
+.mem-tag{position:absolute;left:.75rem;top:.75rem;z-index:2;background:var(--paper);color:var(--black);padding:2px 7px;border-radius:3px}
+.mem-meta{display:grid;gap:.25rem;padding-top:.85rem;border-top:1px solid var(--line)}
+.mem.on .mem-meta,.mem:hover .mem-meta{border-top-color:var(--black)}
+.mem-meta b{text-transform:uppercase;font-weight:700;font-size:var(--t-reg)}
+.mem-meta span{color:var(--grey-4)}
+.notice[hidden]{display:none}
+
+/* ---------- perfil ---------- */
+.prof{scroll-margin-top:5rem}
+.prof-in{transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.prof-in.out{opacity:0;transform:translateY(1.5rem)}
+.prof-top{row-gap:3rem;align-items:start}
+.prof-top .photo{grid-column:1/5}
+.prof-top .photo .mem-mono{z-index:1}
+.prof-text{grid-column:6/13;display:grid;gap:1.6rem;align-content:start}
+.crumb{display:flex;gap:.5rem}
+.crumb a{text-decoration:none}
+.p-lead{color:var(--black)}
+.p-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);padding-top:1.4rem;border-top:1px solid var(--line)}
+.p-meta div{display:grid;gap:.3rem;align-content:start}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.num{display:grid;gap:.4rem;padding-top:1rem;border-top:1px solid var(--black)}
+.num b{font-weight:500;font-size:clamp(34px,3.6vw,52px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.tools div{display:grid;gap:.9rem;align-content:start}
+.tools ul{list-style:none;margin:0;padding:0;display:grid}
+.tools li{padding-block:.65rem;border-bottom:1px solid var(--line)}
+.works{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(13rem,15rem);gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;scrollbar-width:thin}
+.work{display:grid;gap:.6rem;text-decoration:none;scroll-snap-align:start}
+.work .cover{position:relative;aspect-ratio:4/5;border-radius:.25rem;overflow:hidden;background:var(--grey-1)}
+.work:hover .bw{filter:none}
+.work .label b{color:var(--black);font-weight:700}
+.soon{display:grid;gap:1rem;padding:1.6rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.p-nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.4rem;border-top:1px solid var(--line)}
+.p-nav a{text-decoration:none}
+.end .grid{align-items:end;row-gap:2rem}
+.end .h2{grid-column:1/8}
+.end .btn-row{grid-column:9/13;justify-content:flex-end}
+
+@media (max-width:991px){
+  .team{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.25rem var(--gap)}
+  .prof-top .photo{grid-column:1/-1;max-width:26rem}
+  .prof-text{grid-column:1/-1}
+  .p-meta,.nums,.tools{grid-template-columns:1fr}
+  .end .h2,.end .btn-row{grid-column:1/-1;justify-content:flex-start}
+  .st-ui{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;padding-top:calc(5.4rem + env(safe-area-inset-top,0px));gap:.9rem}
+  .st-head{gap:.5rem}
+  .st-head p{display:none}
+  .st-modes{grid-column:1;grid-row:2;justify-self:start;max-width:100%;overflow-x:auto}
+  .st-modes button{padding:.5rem .8rem}
+  .st-bottom{grid-row:4;flex-direction:column;align-items:stretch;gap:.9rem}
+  .st-roster{max-width:none;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+  .st-roster button{flex:none}
+  .st-focus{justify-items:start;text-align:left;min-width:0;display:none}
+  .stage.focused .st-focus{display:grid}
+  .stage.focused .st-roster{display:none}
+  .st-focus .btn-row{justify-content:flex-start}
+  .stage.focused .st-head{opacity:0;pointer-events:none}
+  .st-x{top:calc(5.4rem + env(safe-area-inset-top,0px))}
+  .st-hint{display:none}
+}
+@media (max-width:360px){.team{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.prof-in{transition:none}.st-load i{animation:none}}
+</style>
+</head>
+<body>
+<div class="notice" id="notice" hidden>
+  <div class="container"><span>Você chegou por renanslima.com.br. O portfólio do Renan agora faz parte da Kitto Creative.</span><button type="button" id="noticeX">Fechar</button></div>
+</div>
+<header class="site-h">
+  <div class="container">
+    <a class="brand" href="index.html">Kitto Creative</a>
+    <nav class="nav" aria-label="Principal"><a href="trabalhos.html">Trabalhos</a><a href="modality.html">Modality</a><a href="sobre.html">Sobre</a><a href="equipe.html" aria-current="page">Equipe</a><a href="contato.html">Contato</a></nav>
+  </div>
+</header>
+
+<main>
+  <!-- palco 3D: as pessoas viram cards físicos que se enfileiram, orbitam, sobem em espiral ou formam uma pilha -->
+  <section class="stage" id="stage" aria-label="Equipe em 3D">
+    <canvas id="teamGL" aria-hidden="true"></canvas>
+    <div class="st-load" aria-hidden="true"><i class="nmark"></i></div>
+    <div class="st-ui">
+      <div class="st-head">
+        <span class="label">Equipe · <span id="stCount">00</span> pessoas</span>
+        <h1 class="display">Quem faz a <em>Kitto</em></h1>
+        <p>Escolha uma pessoa para trazer o card para a frente. Clique de novo para virar e ler o currículo.</p>
+      </div>
+      <div class="st-modes" role="group" aria-label="Arranjo da equipe">
+        <button type="button" data-mode="fila" aria-pressed="false">Fila</button>
+        <button type="button" data-mode="orbita" aria-pressed="false">Órbita</button>
+        <button type="button" data-mode="espiral" aria-pressed="false">Espiral</button>
+        <button type="button" data-mode="pilha" aria-pressed="false">Pilha</button>
+      </div>
+      <div class="st-bottom">
+        <div class="st-roster" id="stRoster" role="group" aria-label="Pessoas da equipe"></div>
+        <div class="st-focus" id="stFocus" aria-live="polite">
+          <span class="label" id="stIdx"></span>
+          <b id="stName"></b>
+          <span class="r" id="stRole"></span>
+          <div class="btn-row">
+            <button class="btn-o" type="button" id="stFlip" aria-pressed="false">Ver currículo</button>
+            <a class="btn" href="#perfil" id="stCv">Perfil completo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="st-x" type="button" id="stClose" aria-label="Voltar para toda a equipe">✕</button>
+    <span class="st-hint label">Arraste para girar · clique numa pessoa</span>
+  </section>
+
+  <section class="page-h" id="equipe">
+    <div class="container grid">
+      <div class="sec-label"><span class="label">Equipe</span></div>
+      <div class="sec-body">
+        <h1 class="display" data-lines>Quem faz a <em>Kitto</em></h1>
+        <p class="lead">Um time pequeno e perto de cada projeto: direção de arte, social media, motion e produto, de São Paulo, BR. Escolha uma pessoa para ver o perfil.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="lista" style="padding-top:0">
+    <div class="container">
+      <div class="team" id="team" role="list" aria-label="Pessoas da equipe"></div>
+    </div>
+  </section>
+
+  <section class="sec prof" id="perfil" aria-live="polite">
+    <div class="container"><div class="prof-in" id="prof"></div></div>
+  </section>
+
+  <section class="sec dark end">
+    <div class="container grid">
+      <h2 class="h2">Quer criar <em>com a gente</em>?</h2>
+      <div class="btn-row"><a class="btn" href="contato.html">Iniciar projeto</a><a class="btn-o" href="trabalhos.html">Ver trabalhos</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-f"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/brand/brand.js"></script>
+<script src="assets/team.js"></script>
+<script src="assets/cases.js"></script>
+<script>
+/* Lista, perfil e endereço (#slug). Funciona sozinho; o palco 3D conversa com ele por NX_TEAM_UI e pelo evento nx-member. */
+(function(){
+  const T = window.NX_TEAM || [], C = window.NX_CASES || [];
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const pad = n => String(n).padStart(2, '0');
+  const teamEl = document.getElementById('team'), prof = document.getElementById('prof'), perfil = document.getElementById('perfil');
+
+  const nameHtml = n => {
+    const w = String(n).split(' ');
+    if (w.length === 1) return '<em>' + esc(w[0]) + '</em>';
+    if (w.length === 2) return esc(w[0]) + ' <em>' + esc(w[1]) + '</em>';
+    return esc(w[0]) + ' <em>' + esc(w.slice(1, -1).join(' ')) + '</em> ' + esc(w[w.length - 1]);
+  };
+  const pic = m => m.photo
+    ? '<img class="bw" src="' + esc(m.photo) + '" alt="' + esc(m.photoAlt || m.name) + '" loading="lazy">'
+    : '<span class="mem-mono" aria-hidden="true">' + esc(m.name.charAt(0)) + '</span>';
+
+  /* grade (usada quando não há 3D) */
+  teamEl.innerHTML = T.map((m, i) =>
+    '<a class="mem rv" role="listitem" href="#' + esc(m.slug) + '" data-slug="' + esc(m.slug) + '">' +
+      '<span class="mem-pic">' + pic(m) + (m.status === 'em-breve' ? '<span class="mem-tag label">Em breve</span>' : '') + '</span>' +
+      '<span class="mem-meta"><span class="label">' + pad(i + 1) + '</span><b>' + esc(m.name) + '</b><span>' + esc(m.role) + '</span></span>' +
+    '</a>').join('');
+
+  const tbl = (head, rows) => '<div class="tbl-wrap"><table class="tbl"><thead><tr>' + head.map(h => '<th scope="col">' + h + '</th>').join('') + '</tr></thead><tbody>' +
+    rows.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+  const block = (id, label, body) => '<section class="sec"' + (id ? ' id="' + id + '"' : '') + ' style="padding-inline:0"><div class="grid"><div class="sec-label"><span class="label">' + label + '</span></div><div class="sec-body rv">' + body + '</div></div></section>';
+  const cover = c => 'media/' + (c.cover.i || c.cover.v) + '.webp';
+
+  function profile(m){
+    const i = T.indexOf(m), prev = T[(i - 1 + T.length) % T.length], next = T[(i + 1) % T.length];
+    let h = '<div class="grid prof-top">' +
+      '<div class="photo">' + pic(m) + '</div>' +
+      '<div class="prof-text">' +
+        '<nav class="crumb label" aria-label="Você está em"><a href="#stage">Equipe</a><span>/</span><span>' + esc(m.short) + '</span></nav>' +
+        '<h2 class="display">' + nameHtml(m.name) + '</h2>' +
+        '<p class="lead p-lead">' + esc(m.lead) + '</p>' +
+        (m.bio ? '<p class="mute">' + esc(m.bio) + '</p>' : '') +
+        ((m.meta || []).length ? '<div class="p-meta">' + m.meta.map(([k, v]) => '<div><span class="label">' + esc(k) + '</span><span>' + esc(v) + '</span></div>').join('') + '</div>' : '') +
+        ((m.links || []).length ? '<div class="btn-row">' + m.links.map(([k, u]) => '<a class="btn-o" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(k) + '</a>').join('') + '</div>' : '') +
+        (m.status === 'em-breve' ? '<div class="soon"><span class="label">Perfil em preparação</span><p class="mute">Trajetória, formação e trabalhos entram aqui assim que o perfil estiver pronto.</p></div>' : '') +
+      '</div></div>';
+    if ((m.numbers || []).length) h += block('', 'Em números', '<div class="nums">' + m.numbers.map(([v, l]) => '<div class="num"><b>' + esc(v) + '</b><span class="mute">' + esc(l) + '</span></div>').join('') + '</div>');
+    if ((m.trajectory || []).length) h += block('trajetoria', 'Trajetória', tbl(['Período', 'Função', 'Onde'], m.trajectory));
+    if ((m.education || []).length) h += block('formacao', 'Formação', tbl(['Período', 'Curso', 'Instituição'], m.education));
+    if ((m.courses || []).length) h += block('cursos', 'Cursos complementares', tbl(['Período', 'Curso', 'Instituição'], m.courses));
+    if ((m.tools || []).length) h += block('', esc(m.toolsLabel || 'Ferramentas'), '<div class="tools">' + m.tools.map(([k, list]) => '<div><span class="label">' + esc(k) + '</span><ul>' + list.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>').join('') + '</div>');
+    const works = m.cases === 'all' ? C : C.filter(c => (m.cases || []).includes(c.slug));
+    if (works.length) h += block('', 'Trabalhos', '<div class="works">' + works.map(c =>
+      '<a class="work" href="case.html#' + esc(c.slug) + '"><span class="cover"><img class="media bw" src="' + cover(c) + '" alt="' + esc(c.name) + '" loading="lazy"></span><span class="label"><b>' + esc(c.name) + '</b> · ' + esc(c.tag) + '</span></a>').join('') + '</div>');
+    if (T.length > 1) h += '<nav class="p-nav label" aria-label="Outras pessoas"><a href="#' + esc(prev.slug) + '">← ' + esc(prev.short) + '</a><a href="#stage">Toda a equipe</a><a href="#' + esc(next.slug) + '">' + esc(next.short) + ' →</a></nav>';
+    return h;
+  }
+
+  let current = null;
+  const parse = () => { const [s, sec] = decodeURIComponent((location.hash || '').slice(1)).split('/'); return {s, sec}; };
+  const scrollTo = el => { if (!el) return; window.NX_LENIS ? window.NX_LENIS.scrollTo(el, {offset:-90, duration: reduce ? 0 : 1.3}) : el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); };
+
+  function show(slug, opts){
+    opts = opts || {};
+    const m = T.find(x => x.slug === slug) || T[0];
+    if (!m) return;
+    const swap = () => {
+      prof.innerHTML = profile(m);
+      document.title = m.name + ' · Equipe · Kitto Creative';
+      teamEl.querySelectorAll('.mem').forEach(a => a.classList.toggle('on', a.dataset.slug === m.slug));
+      window.NX_OBSERVE && window.NX_OBSERVE(prof);
+      prof.classList.remove('out');
+      if (opts.scroll) setTimeout(() => scrollTo(opts.sec ? document.getElementById(opts.sec) : perfil), opts.first ? 700 : 0);
+    };
+    const same = current === m;
+    current = m;
+    if (!same || opts.first){ if (!opts.first && !reduce){ prof.classList.add('out'); setTimeout(swap, 260); } else swap(); }
+    else if (opts.scroll) scrollTo(opts.sec ? document.getElementById(opts.sec) : perfil);
+    dispatchEvent(new CustomEvent('nx-member', {detail: {slug: m.slug, source: opts.source || 'page'}}));
+  }
+
+  /* ponte com o palco 3D: seleciona sem rolar a página e sem criar entrada no histórico */
+  window.NX_TEAM_UI = {
+    select(slug){ try { history.replaceState(null, '', location.pathname + location.search + '#' + slug); } catch (e) {} show(slug, {source:'3d'}); },
+    clear(){ try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  };
+
+  addEventListener('hashchange', () => {
+    const {s, sec} = parse();
+    if (s === 'stage' || s === 'equipe' || !s) return;
+    if (T.some(x => x.slug === s)) show(s, {scroll:true, sec, source:'hash'});
+  });
+
+  const start = parse();
+  const hit = T.some(x => x.slug === start.s);
+  const in3d = root.classList.contains('team-3d');
+  show(hit ? start.s : (T[0] && T[0].slug), {first:true, scroll: hit && (!in3d || !!start.sec), sec:start.sec, source: hit ? 'hash' : 'init'});
+
+  const n = document.getElementById('notice');
+  if (/[?&]de=renanslima/.test(location.search)) n.hidden = false;
+  document.getElementById('noticeX').addEventListener('click', () => n.hidden = true);
+})();
+</script>
+<script src="assets/noxus.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.webgpu.js",
+  "three/webgpu": "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.webgpu.js",
+  "three/tsl": "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.tsl.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.171.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="assets/team3d.js"></script>
+</body>
+</html>

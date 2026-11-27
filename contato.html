@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contato · Kitto Creative</title>
+<meta name="description" content="Fale com a Kitto Creative sobre o seu próximo projeto: site, marca, motion, social media ou Modality.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/noxus.css">
+<link rel="icon" href="assets/brand/kitto-symbol.png" type="image/png">
+<script>try{if(localStorage.getItem('nx-theme')==='light')document.documentElement.setAttribute('data-theme','light');if(sessionStorage.getItem('nx-nav'))document.documentElement.classList.add('enter')}catch(e){}</script>
+<style>
+.page-h{padding-block:clamp(56px,7vw,104px) 64px}
+.page-h .sec-body{display:grid;gap:24px}
+.form-sec{padding-bottom:var(--sec)}
+.form-sec .grid{row-gap:56px;align-items:start}
+form{grid-column:4/10;display:grid;gap:22px;padding-top:32px;border-top:1px solid var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+legend{font-size:14px;color:var(--mute);padding:0;margin-bottom:10px}
+.status{padding:14px 16px;border:1px solid var(--ink);border-radius:10px;background:var(--white);font-size:15px}
+aside{grid-column:10/13;display:grid;gap:0;padding-top:32px;border-top:1px solid var(--line)}
+.ch{display:grid;gap:4px;padding-block:16px;border-bottom:1px solid var(--line)}
+.ch:first-child{padding-top:0}
+.ch button{justify-self:start;background:none;border:0;padding:0;font:inherit;color:var(--ink);cursor:pointer;text-align:left;font-weight:500}
+.ch button:hover{text-decoration:underline}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gx)}
+.step{display:grid;gap:10px;padding-top:16px;border-top:1px solid var(--ink)}
+@media (max-width:980px){
+  form,aside{grid-column:1/-1}
+  .steps{grid-template-columns:1fr}
+}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site-h">
+  <div class="container">
+    <a class="brand" href="index.html"><i aria-hidden="true"></i>Kitto Creative</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="trabalhos.html">Trabalhos</a>
+      <a href="index.html#servicos">Serviços</a>
+      <a href="modality.html">Modality</a>
+      <a href="sobre.html">Sobre</a><a href="equipe.html">Equipe</a>
+      <a href="contato.html" aria-current="page">Contato</a>
+    </nav>
+    <div class="h-right">
+      <a class="btn" href="#form">Iniciar projeto</a>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+  <nav class="m-nav container" aria-label="Menu">
+    <a href="trabalhos.html">Trabalhos</a><a href="index.html#servicos">Serviços</a><a href="modality.html">Modality</a><a href="sobre.html">Sobre</a><a href="equipe.html">Equipe</a><a href="contato.html">Contato</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-h">
+    <div class="container grid">
+      <div class="sec-label"><span class="label">Contato</span></div>
+      <div class="sec-body">
+        <h1 class="display">Vamos <em>conversar.</em></h1>
+        <p class="lead">Conte o que você quer construir. A gente volta com um caminho, um prazo e um orçamento.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-sec" id="form">
+    <div class="container grid">
+      <div class="sec-label"><span class="label">Briefing rápido</span></div>
+      <form id="f" novalidate>
+        <div class="two">
+          <label class="field" for="nome">Seu nome<input type="text" id="nome" name="nome" autocomplete="name" required></label>
+          <label class="field" for="email">E-mail<input type="email" id="email" name="email" autocomplete="email" required></label>
+        </div>
+        <div class="two">
+          <label class="field" for="empresa">Empresa ou marca<input type="text" id="empresa" name="empresa" autocomplete="organization"></label>
+          <label class="field" for="verba">Investimento previsto
+            <select id="verba" name="verba"><option>Ainda não sei</option><option>Até R$ 10 mil</option><option>R$ 10 a 30 mil</option><option>R$ 30 a 80 mil</option><option>Acima de R$ 80 mil</option></select>
+          </label>
+        </div>
+        <fieldset>
+          <legend>O que você precisa?</legend>
+          <div class="chips">
+            <label class="chip-in"><input type="checkbox" id="n-site" name="need" value="site" checked><span class="chip">Site</span></label>
+            <label class="chip-in"><input type="checkbox" id="n-brand" name="need" value="branding"><span class="chip">Branding</span></label>
+            <label class="chip-in"><input type="checkbox" id="n-motion" name="need" value="motion"><span class="chip">Motion e vídeo</span></label>
+            <label class="chip-in"><input type="checkbox" id="n-social" name="need" value="social"><span class="chip">Social media</span></label>
+            <label class="chip-in"><input type="checkbox" id="n-mod" name="need" value="modality"><span class="chip">Modality</span></label>
+          </div>
+        </fieldset>
+        <label class="field" for="msg">Mensagem<textarea id="msg" name="msg" placeholder="Objetivo, prazo e referências que você gosta"></textarea></label>
+        <div class="btn-row"><button class="btn" type="submit">Enviar mensagem</button></div>
+        <p class="status" id="status" role="status" hidden></p>
+      </form>
+      <aside aria-label="Outros canais">
+        <div class="ch"><span class="label">E-mail</span><span>Em breve</span></div>
+        <div class="ch"><span class="label">WhatsApp</span><span>Número da agência</span></div>
+        <div class="ch"><span class="label">Instagram</span><span>Em breve</span></div>
+        <div class="ch"><span class="label">Agora em São Paulo, BR</span><span><span data-clock>--:--</span> BRT</span></div>
+        
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container grid">
+      <div class="sec-label"><span class="label">Depois do envio</span></div>
+      <div class="sec-body steps">
+        <div class="step rv"><span class="label">01</span><span class="h3">Conversa</span><p class="mute">Uma chamada de 30 minutos para entender objetivo, público e prazo.</p></div>
+        <div class="step rv"><span class="label">02</span><span class="h3">Proposta</span><p class="mute">Escopo, cronograma e investimento em um documento claro.</p></div>
+        <div class="step rv"><span class="label">03</span><span class="h3">Início</span><p class="mute">Workspace criado no Modality, com briefing e aprovações em um só lugar.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-f">
+  <div class="container">
+    <div class="f-top">
+      <div class="f-brand"><a class="brand" href="index.html" style="color:#fff"><i aria-hidden="true" style="background:#fff"></i>Kitto Creative</a><p>Agência digital de São Paulo, BR. Marcas, sites imersivos, motion e o Modality.</p></div>
+      <div class="f-col"><span class="label">Páginas</span><a href="trabalhos.html">Trabalhos</a><a href="modality.html">Modality</a><a href="sobre.html">Sobre</a><a href="equipe.html">Equipe</a><a href="contato.html">Contato</a></div>
+      <div class="f-col"><span class="label">Redes</span><a href="#top">Instagram</a><a href="#top">LinkedIn</a><a href="#top">Behance</a></div>
+      <div class="f-col"><span class="label">Salvador</span><span><span data-clock>--:--</span> BRT</span><span>Entre em contato</span></div>
+    </div>
+    <div class="f-bot label"><span>© 2026 Kitto Creative</span><span>Contato</span><span>Protótipo · conteúdo de exemplo</span></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/brand/brand.js"></script>
+<script src="assets/noxus.js"></script>
+<script>
+(function(){
+  const f = document.getElementById('f'), st = document.getElementById('status');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const nome = document.getElementById('nome'), email = document.getElementById('email');
+    st.hidden = false;
+    if (!nome.value.trim()){ st.textContent = 'Escreva seu nome para a gente saber com quem fala.'; nome.focus(); return; }
+    if (!/^\S+@\S+\.\S+$/.test(email.value)){ st.textContent = 'Confira o e-mail: ele precisa ter o formato nome@dominio.com.'; email.focus(); return; }
+    st.textContent = 'Mensagem pronta. Neste protótipo nada é enviado; no site real, o envio vai para o e-mail da Kitto por uma rota da Vercel.';
+  });
+})();
+</script>
+</body>
+</html>

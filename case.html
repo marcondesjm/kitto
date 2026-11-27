@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case · Kitto Creative</title>
+<meta name="description" content="Case da Kitto Creative: processo, entregas e galeria do projeto.">
+<link rel="icon" href="assets/brand/kitto-symbol.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/noxus.css">
+<script>try{if(localStorage.getItem('nx-theme')==='light')document.documentElement.setAttribute('data-theme','light');if(sessionStorage.getItem('nx-nav'))document.documentElement.classList.add('enter')}catch(e){}</script>
+<style>
+.c-hero{padding-block:clamp(56px,7vw,104px) 3rem}
+.c-hero .sec-body{display:grid;gap:1.6rem}
+.crumb{display:flex;gap:.5rem;flex-wrap:wrap}
+.crumb a{text-decoration:none}
+.crumb a:hover{color:var(--black)}
+.c-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);padding-top:1.4rem;border-top:1px solid var(--line)}
+.c-meta div{display:grid;gap:.35rem;align-content:start}
+.c-meta ul{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+.c-cover{padding-bottom:var(--sec)}
+.c-stage{position:relative;width:100%;background:var(--grey-1);border-radius:.4rem;overflow:hidden;aspect-ratio:16/8;max-height:78vh}
+.c-stage .media{object-fit:contain}
+.c-stage.fill .media{object-fit:cover}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem var(--gap)}
+.steps li{display:grid;gap:.7rem;align-content:start;padding-top:1.1rem;border-top:1px solid var(--black)}
+.steps .n{font-family:var(--serif);font-size:2.4rem;line-height:1}
+.steps h3{font-size:var(--t-h4);text-transform:uppercase;letter-spacing:-.02em}
+.steps p{color:var(--grey-4);font-size:var(--t-reg);line-height:1.4;max-width:34em}
+/* galeria em masonry: colunas montadas pelo JS a partir da proporção de cada peça */
+.gal{display:grid;gap:2.5rem}
+.gal-row{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:var(--gap);align-items:start}
+.gal-col{display:grid;gap:2.5rem;align-content:start;min-width:0}
+.gal figure{margin:0;display:grid;gap:.6rem;min-width:0}
+.gal-count{font-variant-numeric:tabular-nums}
+.gal .box{position:relative;width:100%;max-width:100%;overflow:hidden;border-radius:.3rem;background:var(--grey-1)}
+.gal figcaption{display:flex;justify-content:space-between;gap:1rem}
+.credit{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.next{display:grid;gap:.8rem;text-decoration:none;padding-block:var(--sec)}
+.next .display{transition:letter-spacing .9s var(--ease)}
+.next:hover .display{letter-spacing:-.01em}
+.next .label{display:flex;gap:.6rem;align-items:center}
+@media (max-width:991px){
+  .c-meta{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+}
+@media (max-width:560px){.c-meta{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site-h"></header>
+<main id="case">
+  <section class="c-hero">
+    <div class="container grid">
+      <div class="sec-label"><nav class="crumb label" aria-label="Você está em"><a href="trabalhos.html">Trabalhos</a><span>/</span><span id="cTag">Case</span></nav></div>
+      <div class="sec-body">
+        <h1 class="display" id="cName">Case</h1>
+        <p class="lead" id="cSum"></p>
+        <div class="c-meta" id="cMeta"></div>
+      </div>
+    </div>
+  </section>
+  <section class="c-cover"><div class="container"><div class="c-stage" id="cCover"></div></div></section>
+  <section class="sec">
+    <div class="container grid">
+      <div class="sec-label"><span class="label">Processo</span></div>
+      <div class="sec-body"><ol class="steps" id="cSteps"></ol></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="container">
+      <div class="sec-head"><div style="display:grid;gap:.9rem"><span class="label">Galeria · <span class="gal-count" id="cCount"></span></span><h2 class="h2">Peças do <em>projeto</em></h2></div></div>
+      <div class="gal" id="cGal"></div>
+      <div class="credit"><span class="label" id="cCredit"></span><span class="label">Mídias: portfólio do Renan, arquivos de projeto e renders de motion</span></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="container"><a class="next" id="cNext" href="#"><span class="label">Próximo case <span aria-hidden="true">→</span></span><span class="display" id="cNextName"></span></a></div>
+  </section>
+</main>
+<footer class="site-f"></footer>
+
+<script src="assets/brand/brand.js"></script>
+<script src="assets/cases.js"></script>
+<script>
+(function(){
+  const C = window.NX_CASES, M = window.NX_MEDIA;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const AREA = {motion:'Motion', social:'Social', ui:'UI/UX', offline:'Offline', branding:'Branding'};
+  let current = null, lastCols = 0;
+  const cols = () => innerWidth <= 560 ? 1 : innerWidth <= 991 ? 2 : 3;
+  const ratio = r => { const p = String(r).split('/').map(Number); return p[1] ? p[0] / p[1] : 1; };
+  const fig = g => '<figure class="rv' + (g.wide ? ' wide' : '') + '"><div class="box" style="aspect-ratio:' + g.r + '">' + M(g) + '</div><figcaption><span class="label">' + esc(g.c || '') + '</span><span class="label">' + (g.v ? 'Vídeo' : 'Imagem') + '</span></figcaption></figure>';
+  /* a primeira peça larga abre a galeria, as outras largas fecham; o resto forma um único masonry,
+     sempre na coluna mais curta pela proporção conhecida, para as colunas terminarem quase juntas */
+  function gallery(list, n){
+    if (n < 2) return list.map(fig).join('');
+    const lead = list[0] && list[0].wide ? [list[0]] : [];
+    const rest = list.slice(lead.length);
+    const cs = Array.from({length:n}, () => ({h:0, items:[]}));
+    const narrow = rest.filter(g => !g.wide), hOf = g => 1 / ratio(g.r) + .16;
+    const k = Math.min(6, narrow.length), head = narrow.slice(0, narrow.length - k), tail = narrow.slice(narrow.length - k);
+    head.forEach(g => { const c = cs.reduce((a, b) => b.h < a.h - .01 ? b : a); c.items.push(g); c.h += hOf(g); });
+    /* as últimas peças testam todas as combinações e ficam onde as colunas terminam mais próximas */
+    let best = null, bestGap = Infinity;
+    for (let m = 0; m < Math.pow(n, k); m++){
+      const hs = cs.map(c => c.h), pick = [];
+      for (let j = 0, x = m; j < k; j++, x = Math.floor(x / n)){ const col = x % n; pick.push(col); hs[col] += hOf(tail[j]); }
+      const gap = Math.max(...hs) - Math.min(...hs);
+      if (gap < bestGap - 1e-6){ bestGap = gap; best = pick; }
+    }
+    tail.forEach((g, j) => { cs[best[j]].items.push(g); cs[best[j]].h += hOf(g); });
+    return lead.map(fig).join('') +
+      '<div class="gal-row" style="--cols:' + n + '">' + cs.map(c => '<div class="gal-col">' + c.items.map(fig).join('') + '</div>').join('') + '</div>' +
+      rest.filter(g => g.wide).map(fig).join('');
+  }
+  addEventListener('resize', () => {
+    if (!current || cols() === lastCols) return;
+    lastCols = cols();
+    const gal = document.getElementById('cGal');
+    gal.innerHTML = gallery(current.gallery, lastCols);
+    window.NX_OBSERVE && window.NX_OBSERVE(gal);
+  });
+  function render(first){
+    const slug = (location.hash || '').slice(1);
+    const i = Math.max(0, C.findIndex(c => c.slug === slug));
+    const c = C[i], next = C[(i + 1) % C.length];
+    document.title = c.name + ' · Kitto Creative';
+    document.getElementById('cTag').textContent = c.tag;
+    const words = c.name.split(' ');
+    document.getElementById('cName').innerHTML = words.length > 1 ? esc(words.slice(0, -1).join(' ')) + ' <em>' + esc(words[words.length - 1]) + '</em>' : '<em>' + esc(c.name) + '</em>';
+    document.getElementById('cSum').textContent = c.summary;
+    document.getElementById('cMeta').innerHTML =
+      '<div><span class="label">Cliente</span><span>' + esc(c.client) + '</span></div>' +
+      '<div><span class="label">Setor · Ano</span><span>' + esc(c.sector) + ' · ' + esc(c.year) + '</span></div>' +
+      '<div><span class="label">Entregas</span><ul>' + c.deliverables.map(d => '<li>' + esc(d) + '</li>').join('') + '</ul></div>' +
+      '<div><span class="label">Áreas e ferramentas</span><ul><li>' + c.areas.map(a => AREA[a]).join(', ') + '</li><li class="mute">' + c.tools.map(esc).join(', ') + '</li></ul></div>';
+    const cover = document.getElementById('cCover');
+    const wide = /^(2\/1|16\/9|4\/3)$/.test(c.cover.r);
+    cover.className = 'c-stage' + (wide ? ' fill' : '');
+    cover.style.aspectRatio = wide ? c.cover.r : '16/8';
+    cover.innerHTML = M(Object.assign({c: c.name}, c.cover));
+    document.getElementById('cSteps').innerHTML = c.process.map((p, k) =>
+      '<li class="rv"><span class="n">' + String(k + 1).padStart(2, '0') + '</span><h3>' + esc(p[0]) + '</h3><p>' + esc(p[1]) + '</p></li>').join('');
+    current = c; lastCols = cols();
+    document.getElementById('cGal').innerHTML = gallery(c.gallery, lastCols);
+    document.getElementById('cCount').textContent = c.gallery.length + (c.gallery.length === 1 ? ' peça' : ' peças');
+    document.getElementById('cCredit').textContent = c.credit;
+    const n = document.getElementById('cNext'); n.href = 'case.html#' + next.slug;
+    document.getElementById('cNextName').innerHTML = esc(next.name);
+    if (!first){
+      window.NX_OBSERVE && window.NX_OBSERVE(document.getElementById('case'));
+      window.NX_LENIS ? window.NX_LENIS.scrollTo(0, {immediate:true}) : scrollTo(0, 0);
+    }
+  }
+  render(true);
+  addEventListener('hashchange', () => render(false));
+  document.getElementById('cNext').addEventListener('click', e => {
+    e.preventDefault(); location.hash = e.currentTarget.getAttribute('href').split('#')[1];
+  });
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/noxus.js"></script>
+</body>
+</html>

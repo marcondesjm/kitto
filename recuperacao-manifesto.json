@@ -1,0 +1,321 @@
+{
+  "source": "https://noxusdigital.com/",
+  "saved": {
+    "index.html": {
+      "bytes": 77569,
+      "type": "text/html",
+      "source": "https://noxusdigital.com/index.html"
+    },
+    "trabalhos.html": {
+      "bytes": 10529,
+      "type": "text/html",
+      "source": "https://noxusdigital.com/trabalhos.html"
+    },
+    "modality.html": {
+      "bytes": 18778,
+      "type": "text/html",
+      "source": "https://noxusdigital.com/modality.html"
+    },
+    "sobre.html": {
+      "bytes": 11688,
+      "type": "text/html",
+      "source": "https://noxusdigital.com/sobre.html"
+    },
+    "equipe.html": {
+      "bytes": 22200,
+      "type": "text/html",
+      "source": "https://noxusdigital.com/equipe.html"
+    },
+    "contato.html": {
+      "bytes": 9040,
+      "type": "text/html",
+      "source": "https://noxusdigital.com/contato.html"
+    },
+    "case.html": {
+      "bytes": 10251,
+      "type": "text/html",
+      "source": "https://noxusdigital.com/case.html"
+    },
+    "assets/noxus.css": {
+      "bytes": 31413,
+      "type": "text/css",
+      "source": "https://noxusdigital.com/assets/noxus.css"
+    },
+    "assets/brand/favicon.svg": {
+      "bytes": 1369,
+      "type": "image/svg+xml",
+      "source": "https://noxusdigital.com/assets/brand/favicon.svg"
+    },
+    "media/tld-forticnapp.mp4": {
+      "bytes": 669095,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/tld-forticnapp.mp4"
+    },
+    "media/tld-forticnapp.webp": {
+      "bytes": 27198,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/tld-forticnapp.webp"
+    },
+    "media/camarote-red-quinta.mp4": {
+      "bytes": 934400,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/camarote-red-quinta.mp4"
+    },
+    "media/camarote-red-quinta.webp": {
+      "bytes": 27084,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/camarote-red-quinta.webp"
+    },
+    "media/scf-kv.webp": {
+      "bytes": 174548,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/scf-kv.webp"
+    },
+    "media/tld-gambito.mp4": {
+      "bytes": 183271,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/tld-gambito.mp4"
+    },
+    "media/tld-gambito.webp": {
+      "bytes": 12584,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/tld-gambito.webp"
+    },
+    "media/redburger-fig-12.webp": {
+      "bytes": 154536,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/redburger-fig-12.webp"
+    },
+    "media/purgatorio-sounds.mp4": {
+      "bytes": 397098,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/purgatorio-sounds.mp4"
+    },
+    "media/purgatorio-sounds.webp": {
+      "bytes": 21452,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/purgatorio-sounds.webp"
+    },
+    "media/nsp-tempero-verde.mp4": {
+      "bytes": 670090,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/nsp-tempero-verde.mp4"
+    },
+    "media/nsp-tempero-verde.webp": {
+      "bytes": 43836,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/nsp-tempero-verde.webp"
+    },
+    "media/tropicalia-poster.webp": {
+      "bytes": 73524,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/tropicalia-poster.webp"
+    },
+    "media/mvf-2.webp": {
+      "bytes": 63174,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/mvf-2.webp"
+    },
+    "media/paraiso-2.webp": {
+      "bytes": 109532,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/paraiso-2.webp"
+    },
+    "media/royal-1.webp": {
+      "bytes": 93354,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/royal-1.webp"
+    },
+    "media/imbui-fig-01.webp": {
+      "bytes": 132952,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/imbui-fig-01.webp"
+    },
+    "media/redburger-sessions.mp4": {
+      "bytes": 259312,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/redburger-sessions.mp4"
+    },
+    "media/redburger-sessions.webp": {
+      "bytes": 19914,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/redburger-sessions.webp"
+    },
+    "media/purgatorio-4.webp": {
+      "bytes": 61766,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/purgatorio-4.webp"
+    },
+    "media/redburger-fig-11.webp": {
+      "bytes": 101910,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/redburger-fig-11.webp"
+    },
+    "media/redburger-agenda-capa.mp4": {
+      "bytes": 171781,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/redburger-agenda-capa.mp4"
+    },
+    "media/redburger-agenda-capa.webp": {
+      "bytes": 17078,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/redburger-agenda-capa.webp"
+    },
+    "media/camarote-red-natal.webp": {
+      "bytes": 117214,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/camarote-red-natal.webp"
+    },
+    "media/purgatorio-3.webp": {
+      "bytes": 141638,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/purgatorio-3.webp"
+    },
+    "media/purgatorio-fig-07.webp": {
+      "bytes": 106860,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/purgatorio-fig-07.webp"
+    },
+    "media/tld-gptw.mp4": {
+      "bytes": 523465,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/tld-gptw.mp4"
+    },
+    "media/tld-gptw.webp": {
+      "bytes": 23220,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/tld-gptw.webp"
+    },
+    "assets/brand/brand.js": {
+      "bytes": 10892,
+      "type": "application/javascript",
+      "source": "https://noxusdigital.com/assets/brand/brand.js"
+    },
+    "assets/noxus.js": {
+      "bytes": 10720,
+      "type": "application/javascript",
+      "source": "https://noxusdigital.com/assets/noxus.js"
+    },
+    "assets/sites.js": {
+      "bytes": 1938,
+      "type": "application/javascript",
+      "source": "https://noxusdigital.com/assets/sites.js"
+    },
+    "assets/sites3d.js": {
+      "bytes": 29994,
+      "type": "application/javascript",
+      "source": "https://noxusdigital.com/assets/sites3d.js"
+    },
+    "assets/brand/noxus-n.svg": {
+      "bytes": 1322,
+      "type": "image/svg+xml",
+      "source": "https://noxusdigital.com/assets/brand/noxus-n.svg"
+    },
+    "assets/cases.js": {
+      "bytes": 27987,
+      "type": "application/javascript",
+      "source": "https://noxusdigital.com/assets/cases.js"
+    },
+    "media/modality-reel.mp4": {
+      "bytes": 105279,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/modality-reel.mp4"
+    },
+    "media/modality-reel.webp": {
+      "bytes": 7996,
+      "type": "application/octet-stream",
+      "source": "https://noxusdigital.com/media/modality-reel.webp"
+    },
+    "assets/team.js": {
+      "bytes": 4044,
+      "type": "application/javascript",
+      "source": "https://noxusdigital.com/assets/team.js"
+    },
+    "assets/team3d.js": {
+      "bytes": 26838,
+      "type": "application/javascript",
+      "source": "https://noxusdigital.com/assets/team3d.js"
+    },
+    "media/purgatorio-2.webp": {
+      "bytes": 84270,
+      "type": "image/webp",
+      "source": "https://noxusdigital.com/media/purgatorio-2.webp"
+    },
+    "media/royal-3.webp": {
+      "bytes": 59024,
+      "type": "image/webp",
+      "source": "https://noxusdigital.com/media/royal-3.webp"
+    },
+    "media/corona-3.webp": {
+      "bytes": 264144,
+      "type": "image/webp",
+      "source": "https://noxusdigital.com/media/corona-3.webp"
+    },
+    "media/redburger-fig-03.webp": {
+      "bytes": 118852,
+      "type": "image/webp",
+      "source": "https://noxusdigital.com/media/redburger-fig-03.webp"
+    },
+    "media/sites/claquete-desktop.mp4": {
+      "bytes": 4867206,
+      "type": "video/mp4",
+      "source": "https://noxusdigital.com/media/sites/claquete-desktop.mp4"
+    },
+    "media/sites/claquete-desktop-lite.mp4": {
+      "bytes": 2975361,
+      "type": "video/mp4",
+      "source": "https://noxusdigital.com/media/sites/claquete-desktop-lite.mp4"
+    },
+    "media/sites/claquete-desktop.webp": {
+      "bytes": 63706,
+      "type": "image/webp",
+      "source": "https://noxusdigital.com/media/sites/claquete-desktop.webp"
+    },
+    "media/sites/claquete-mobile.mp4": {
+      "bytes": 2514221,
+      "type": "video/mp4",
+      "source": "https://noxusdigital.com/media/sites/claquete-mobile.mp4"
+    },
+    "media/sites/claquete-mobile.webp": {
+      "bytes": 40516,
+      "type": "image/webp",
+      "source": "https://noxusdigital.com/media/sites/claquete-mobile.webp"
+    },
+    "media/sites/belaforma-desktop.mp4": {
+      "bytes": 5733864,
+      "type": "video/mp4",
+      "source": "https://noxusdigital.com/media/sites/belaforma-desktop.mp4"
+    },
+    "media/sites/belaforma-desktop-lite.mp4": {
+      "bytes": 3380737,
+      "type": "video/mp4",
+      "source": "https://noxusdigital.com/media/sites/belaforma-desktop-lite.mp4"
+    },
+    "media/sites/belaforma-desktop.webp": {
+      "bytes": 60150,
+      "type": "image/webp",
+      "source": "https://noxusdigital.com/media/sites/belaforma-desktop.webp"
+    },
+    "media/sites/belaforma-mobile.mp4": {
+      "bytes": 3094290,
+      "type": "video/mp4",
+      "source": "https://noxusdigital.com/media/sites/belaforma-mobile.mp4"
+    },
+    "media/sites/belaforma-mobile.webp": {
+      "bytes": 30684,
+      "type": "image/webp",
+      "source": "https://noxusdigital.com/media/sites/belaforma-mobile.webp"
+    },
+    "media/renan-retrato.webp": {
+      "bytes": 115742,
+      "type": "image/webp",
+      "source": "https://noxusdigital.com/media/renan-retrato.webp"
+    },
+    "media/amanda-retrato.webp": {
+      "bytes": 93408,
+      "type": "image/webp",
+      "source": "https://noxusdigital.com/media/amanda-retrato.webp"
+    }
+  },
+  "failures": {}
+}

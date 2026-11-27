@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modality · Kitto Creative</title>
+<meta name="description" content="Modality, o sistema operacional do design: kanban por cliente, aprovação por link, relatórios e agendamento no Instagram. Um produto Kitto Creative.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/noxus.css">
+<link rel="icon" href="assets/brand/kitto-symbol.png" type="image/png">
+<script>try{if(localStorage.getItem('nx-theme')==='light')document.documentElement.setAttribute('data-theme','light');if(sessionStorage.getItem('nx-nav'))document.documentElement.classList.add('enter')}catch(e){}</script>
+<style>
+.m-hero{padding-block:clamp(56px,7vw,104px) var(--sec)}
+.m-hero .grid{row-gap:56px;align-items:end}
+.m-hero-text{grid-column:1/8;display:grid;gap:24px}
+.m-hero-side{grid-column:9/13;display:grid;gap:14px;align-content:end}
+.m-hero-ui{grid-column:1/-1;min-width:0}
+.phone{position:relative;width:min(15rem,60vw);aspect-ratio:9/16;border-radius:1.6rem;overflow:hidden;border:.35rem solid var(--grey-2);background:var(--grey-1);justify-self:start}
+.m-hero-ui .kb{min-width:760px;grid-template-columns:repeat(5,minmax(140px,1fr));padding:16px;gap:10px}
+.m-hero-ui .kb-col{min-height:280px}
+
+.swap{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.swap s{display:inline-flex;padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--mute);text-decoration-thickness:1px}
+.swap b{font-weight:500;display:inline-flex;padding:8px 16px;border-radius:999px;background:var(--ink);color:var(--white)}
+
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gx)}
+.tile{display:grid;gap:14px;align-content:start;padding:28px;background:var(--white);border:1px solid var(--line);border-radius:16px;min-width:0}
+.tile p{color:var(--mute);max-width:46ch}
+.t7{grid-column:span 7}.t5{grid-column:span 5}.t4{grid-column:span 4}
+.viz{margin-top:10px;padding:16px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-size:13px}
+.stages{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.stages span{padding:6px 10px;border-radius:999px;background:var(--white);border:1px solid var(--line)}
+.stages span.on{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.stages i{font-style:normal;color:var(--mute)}
+.chat{display:grid;gap:8px;margin-top:12px}
+.bub{justify-self:start;max-width:80%;padding:8px 12px;border-radius:12px 12px 12px 4px;background:var(--white);border:1px solid var(--line)}
+.bub.me{justify-self:end;border-radius:12px 12px 4px 12px;background:var(--ink);color:var(--white);border-color:var(--ink)}
+.link-box{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:8px;background:var(--white);border:1px solid var(--line);font-family:var(--mono);font-size:12px;overflow-wrap:anywhere}
+.apr{display:flex;gap:8px;margin-top:10px}
+.apr span{flex:1;text-align:center;padding:8px;border-radius:8px;border:1px solid var(--ink)}
+.apr span:first-child{background:var(--ink);color:var(--white)}
+.doc-l{display:grid;gap:6px}
+.doc-l div{display:flex;justify-content:space-between;padding:8px 10px;background:var(--white);border:1px solid var(--line);border-radius:8px}
+.rule{display:grid;gap:6px}
+.rule div{padding:8px 10px;border-radius:8px;background:var(--white);border:1px solid var(--line)}
+.rule .label{display:block}
+.week{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
+.week div{display:grid;gap:6px}
+.week i{display:block;height:44px;border-radius:6px;background:var(--white);border:1px solid var(--line)}
+.week i.on{background:var(--ink);border-color:var(--ink)}
+.bars{display:grid;grid-template-columns:repeat(8,1fr);align-items:end;gap:8px;height:120px;padding-top:8px}
+.bars div{display:grid;gap:2px;align-content:end;height:100%}
+.bars b{display:block;background:var(--ink);border-radius:3px 3px 0 0}
+.bars s{display:block;background:#B9B9B5;text-decoration:none}
+.legend{display:flex;gap:16px;margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;background:var(--ink)}
+.legend span.g::before{background:#B9B9B5}
+.prompt{padding:12px;border-radius:8px;background:var(--white);border:1px solid var(--line)}
+.prompt::after{content:"▍";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.mcp{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mcp span{padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--white);font-size:12px}
+
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gx)}
+.how div{display:grid;gap:10px;padding-top:16px;border-top:1px solid var(--ink)}
+
+.price .grid{row-gap:40px;align-items:start}
+.price-text{grid-column:1/7;display:grid;gap:20px}
+.dl{grid-column:8/13;display:grid}
+.dl div{display:flex;justify-content:space-between;gap:16px;padding-block:16px;border-bottom:1px solid rgba(255,255,255,.16)}
+.dl div:first-child{border-top:1px solid rgba(255,255,255,.16)}
+
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--ink)}
+.faq summary{display:flex;justify-content:space-between;gap:16px;padding-block:22px;cursor:pointer;list-style:none;font-size:18px;font-weight:500;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:300;font-size:22px;line-height:1;transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding-bottom:22px;color:var(--mute);max-width:62ch}
+
+@media (max-width:980px){
+  .m-hero-text,.m-hero-side,.price-text,.dl{grid-column:1/-1}
+  .t7,.t5,.t4{grid-column:1/-1}
+  .how{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.prompt::after{animation:none}}
+</style>
+</head>
+<body>
+<header class="site-h">
+  <div class="container">
+    <a class="brand" href="index.html"><i aria-hidden="true"></i>Kitto Creative</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="trabalhos.html">Trabalhos</a>
+      <a href="index.html#servicos">Serviços</a>
+      <a href="modality.html" aria-current="page">Modality</a>
+      <a href="sobre.html">Sobre</a><a href="equipe.html">Equipe</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+    <div class="h-right">
+      <a class="btn" href="https://www.modality.com.br/register" target="_blank" rel="noopener">Criar workspace</a>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+  <nav class="m-nav container" aria-label="Menu">
+    <a href="trabalhos.html">Trabalhos</a><a href="index.html#servicos">Serviços</a><a href="modality.html">Modality</a><a href="sobre.html">Sobre</a><a href="equipe.html">Equipe</a><a href="contato.html">Contato</a>
+  </nav>
+</header>
+
+<main>
+  <section class="m-hero">
+    <div class="container grid">
+      <div class="m-hero-text">
+        <span class="label">Produto Kitto · Modality</span>
+        <h1 class="display" style="max-width:15ch">O sistema <em>operacional</em> do design.</h1>
+        <p class="lead">Briefing, kanban por cliente, documentos, aprovação por link, relatórios e agendamento no Instagram, com IA em cada etapa. Para estúdios, freelancers e agências.</p>
+      </div>
+      <div class="m-hero-side">
+        <div class="phone"><video class="media" src="media/modality-reel.mp4" poster="media/modality-reel.webp" muted loop playsinline preload="none" data-auto aria-label="Reel do Modality"></video></div>
+        <div class="btn-row"><a class="btn" href="https://www.modality.com.br/register" target="_blank" rel="noopener">Criar workspace grátis</a><a class="btn-o" href="https://www.modality.com.br/login" target="_blank" rel="noopener">Entrar</a></div>
+        <span class="small">Grátis. Você paga só por recursos extras. Roda no navegador.</span>
+      </div>
+      <div class="m-hero-ui kb-wrap rv" aria-label="Exemplo de interface do Modality">
+        <div class="kb" data-kanban>
+          <div class="kb-col"><div class="kb-h">Solicitado <span>2</span></div><div class="kb-card"><b>Carrossel de lançamento</b><span>Café Aurora · 5 peças</span></div><div class="kb-card"><b>Capa de destaque</b><span>Ótica Prisma · 4 peças</span></div></div>
+          <div class="kb-col"><div class="kb-h">Criação <span>2</span></div><div class="kb-card moving"><b>Reels institucional</b><span>Studio Lume · 30s</span></div><div class="kb-card"><b>Post de evento</b><span>Bar Maré · 1 peça</span><span class="urg">Urgente</span></div></div>
+          <div class="kb-col"><div class="kb-h">Aprovação <span>1</span></div><div class="kb-card"><b>Stories da semana</b><span>Ótica Prisma · 6 peças</span></div></div>
+          <div class="kb-col"><div class="kb-h">Alteração <span>1</span></div><div class="kb-card"><b>Anúncio de verão</b><span>Bar Maré · 2 ajustes</span></div></div>
+          <div class="kb-col"><div class="kb-h">Aprovado <span>1</span></div><div class="kb-card"><b>Banner do site</b><span>Café Aurora · 2 peças</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container grid">
+      <div class="sec-label"><span class="label">Antes e depois</span></div>
+      <div class="sec-body" style="display:grid;gap:24px">
+        <h2 class="h2" style="max-width:22ch">Briefing no WhatsApp, aprovação por print e relatório na mão? Troque seis ferramentas por uma.</h2>
+        <div class="swap rv"><s>Trello</s><s>Notion</s><s>Drive</s><s>WhatsApp</s><s>Planilha</s><s>Canva</s><span class="mute">→</span><b>Modality</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="modulos">
+    <div class="container">
+      <div class="sec-head"><div style="display:grid;gap:12px"><span class="label">Módulos</span><h2 class="h2">Tudo o que a operação precisa</h2></div></div>
+      <div class="bento">
+        <article class="tile t7 rv">
+          <span class="label">Kanban por cliente</span>
+          <h3 class="h3">Cada peça sabe em que etapa está</h3>
+          <p>Etapas de solicitação a aprovado, chat em cada card, marcação de urgência e filtros por cliente.</p>
+          <div class="viz">
+            <div class="stages"><span>Solicitado</span><i>→</i><span>Criação</span><i>→</i><span class="on">Aprovação</span><i>→</i><span>Alteração</span><i>→</i><span>Aprovado</span></div>
+            <div class="chat"><span class="bub">Pode aumentar o logo no último card?</span><span class="bub me">Feito. Subi a versão 2.</span></div>
+          </div>
+        </article>
+        <article class="tile t5 rv">
+          <span class="label">Aprovação por link</span>
+          <h3 class="h3">O cliente aprova sem login</h3>
+          <p>Um link público por entrega, com histórico de cada ajuste pedido.</p>
+          <div class="viz">
+            <div class="link-box"><span>modality.com.br/a/k7q2</span><span class="mute">Copiar</span></div>
+            <div class="apr"><span>Aprovar</span><span>Pedir ajuste</span></div>
+          </div>
+        </article>
+        <article class="tile t4 rv">
+          <span class="label">Docs</span>
+          <h3 class="h3">Brand kit e playbook vivos</h3>
+          <p>Editor em blocos com importação de .docx.</p>
+          <div class="viz doc-l"><div><span>Brand kit</span><span class="mute">Café Aurora</span></div><div><span>Playbook</span><span class="mute">Social</span></div><div><span>Calendário editorial</span><span class="mute">Dezembro</span></div></div>
+        </article>
+        <article class="tile t4 rv">
+          <span class="label">Automações</span>
+          <h3 class="h3">Avisos que saem sozinhos</h3>
+          <p>Mensagens por WhatsApp, e-mail ou Discord a cada evento.</p>
+          <div class="viz rule"><div><span class="label">Quando</span>Card vai para Aprovado</div><div><span class="label">Enviar</span>WhatsApp para o cliente</div></div>
+        </article>
+        <article class="tile t4 rv">
+          <span class="label">Agendamento</span>
+          <h3 class="h3">Aprovou, entrou na fila</h3>
+          <p>Cards aprovados são agendados no Instagram no horário escolhido.</p>
+          <div class="viz week"><div><span class="label">Seg</span><i></i></div><div><span class="label">Ter</span><i></i></div><div><span class="label">Qua</span><i class="on"></i></div><div><span class="label">Qui</span><i></i></div><div><span class="label">Sex</span><i class="on"></i></div></div>
+        </article>
+        <article class="tile t7 rv">
+          <span class="label">Relatórios</span>
+          <h3 class="h3">Produção, prazos e retrabalho em um clique</h3>
+          <p>Insights do Instagram e exportação em CSV ou PDF com a sua marca.</p>
+          <div class="viz">
+            <div class="bars" aria-hidden="true">
+              <div><s style="height:8%"></s><b style="height:42%"></b></div><div><s style="height:12%"></s><b style="height:55%"></b></div><div><s style="height:6%"></s><b style="height:48%"></b></div><div><s style="height:10%"></s><b style="height:66%"></b></div>
+              <div><s style="height:5%"></s><b style="height:58%"></b></div><div><s style="height:9%"></s><b style="height:74%"></b></div><div><s style="height:4%"></s><b style="height:70%"></b></div><div><s style="height:6%"></s><b style="height:86%"></b></div>
+            </div>
+            <div class="legend label"><span>Peças entregues</span><span class="g">Retrabalho</span><span class="mute" style="margin-left:auto">Dados ilustrativos</span></div>
+          </div>
+        </article>
+        <article class="tile t5 rv">
+          <span class="label">IA</span>
+          <h3 class="h3">O plano do mês a partir de uma frase</h3>
+          <p>E um conector MCP para usar o Modality de dentro do seu assistente.</p>
+          <div class="viz">
+            <div class="prompt">Plano de dezembro para o Café Aurora, 3 posts por semana</div>
+            <div class="mcp"><span>Claude</span><span>Codex</span><span>Gemini</span><span>Cursor</span><span>Copilot</span><span>Perplexity</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container grid">
+      <div class="sec-label"><span class="label">Como funciona</span></div>
+      <div class="sec-body how">
+        <div class="rv"><span class="label">01</span><span class="h3">Crie um workspace por cliente</span><p class="mute">Dados isolados, 5 GB grátis por workspace e exportação quando quiser.</p></div>
+        <div class="rv"><span class="label">02</span><span class="h3">Convide o time e o cliente</span><p class="mute">O time trabalha no kanban; o cliente aprova pelo link.</p></div>
+        <div class="rv"><span class="label">03</span><span class="h3">Aprove, agende e reporte</span><p class="mute">Peça aprovada vai para a fila do Instagram e para o relatório do mês.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark price">
+    <div class="container grid">
+      <div class="price-text">
+        <span class="label">Preço</span>
+        <h2 class="h2">A plataforma é grátis.</h2>
+        <p class="lead">Você paga só por recursos e melhorias extras. Sem cartão para começar.</p>
+        <div class="btn-row"><a class="btn" href="https://www.modality.com.br/register" target="_blank" rel="noopener">Criar workspace grátis</a></div>
+      </div>
+      <div class="dl" aria-label="Onde usar">
+        <div><span>Navegador</span><span class="label">Sem instalar</span></div>
+        <div><span>Android</span><span class="label">Disponível</span></div>
+        <div><span>Windows</span><span class="label">Disponível</span></div>
+        <div><span>iPhone e Mac</span><span class="label">Em breve</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec faq">
+    <div class="container grid">
+      <div class="sec-label"><span class="label">Perguntas</span></div>
+      <div class="sec-body">
+        <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O Modality roda no navegador. Há apps opcionais para Android e Windows.</p></details>
+        <details><summary>O cliente precisa criar conta para aprovar?</summary><p>Não. Cada entrega gera um link público onde o cliente aprova ou pede ajustes, e tudo fica no histórico.</p></details>
+        <details><summary>Os dados de cada cliente ficam separados?</summary><p>Sim. Cada workspace é isolado, tem 5 GB grátis e pode ser exportado a qualquer momento.</p></details>
+        <details><summary>Como a IA ajuda no dia a dia?</summary><p>Ela monta o plano do mês a partir de uma descrição, e o conector MCP permite usar o Modality de dentro do Claude, Codex, Gemini, Cursor e outros.</p></details>
+        <details><summary>Quanto custa?</summary><p>A plataforma é grátis. Você paga apenas por recursos e melhorias extras.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-f">
+  <div class="container">
+    <div class="f-top">
+      <div class="f-brand"><a class="brand" href="index.html" style="color:#fff"><i aria-hidden="true" style="background:#fff"></i>Kitto Creative</a><p>Modality é um produto Kitto Creative. Acesse em modality.com.br.</p></div>
+      <div class="f-col"><span class="label">Modality</span><a href="https://www.modality.com.br/register" target="_blank" rel="noopener">Criar conta</a><a href="https://www.modality.com.br/login" target="_blank" rel="noopener">Entrar</a><a href="https://www.modality.com.br/download" target="_blank" rel="noopener">Baixar app</a></div>
+      <div class="f-col"><span class="label">Kitto</span><a href="trabalhos.html">Trabalhos</a><a href="sobre.html">Sobre</a><a href="equipe.html">Equipe</a><a href="contato.html">Contato</a></div>
+      <div class="f-col"><span class="label">Salvador</span><span><span data-clock>--:--</span> BRT</span><span>Entre em contato</span></div>
+    </div>
+    <div class="f-bot label"><span>© 2026 Kitto Creative</span><span>Modality</span><span>Protótipo · interface ilustrativa</span></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/brand/brand.js"></script>
+<script src="assets/noxus.js"></script>
+</body>
+</html>
