@@ -315,15 +315,15 @@ body:not(.home) .notice{position:fixed;left:50%;bottom:calc(1rem + env(safe-area
 @media (max-width:620px){
   .cards,.cards.three{grid-template-columns:1fr;gap:2.5rem}
 }
-@media (prefers-reduced-motion:reduce){
-  .rv,.line-mask>span,.menu,.menu-nav a span,.menu-pics div{transition:none}
-  .js .rv:not(.in){opacity:1;transform:none}
-  .js [data-lines]:not(.in) .line-mask>span{transform:none}
-  html.enter::after{animation:none;display:none}
-  html.leaving .curtain{animation:none}
-}
+html[data-motion="reduced"] .rv,html[data-motion="reduced"] .line-mask>span,html[data-motion="reduced"] .menu,html[data-motion="reduced"] .menu-nav a span,html[data-motion="reduced"] .menu-pics div{transition:none}
+html[data-motion="reduced"].js .rv:not(.in){opacity:1;transform:none}
+html[data-motion="reduced"].js [data-lines]:not(.in) .line-mask>span{transform:none}
+html[data-motion="reduced"].enter::after{animation:none;display:none}
+html[data-motion="reduced"].leaving .curtain{animation:none}
+
 
 /* vitrine de sites (home e Trabalhos): carrossel 3D em órbita; ao clicar, o site vem para a frente e a rolagem navega por ele */
+.motion-toggle{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:.25em}
 .sites-sec{position:relative;height:100vh;height:100svh;min-height:34rem}
 .sites-stick{position:relative;height:100%;overflow:hidden}
 .sites-gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}

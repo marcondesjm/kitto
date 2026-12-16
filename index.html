@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&display=swap">
+<script src="assets/motion.js"></script>
 <link rel="stylesheet" href="assets/noxus.css">
 <link rel="icon" href="assets/brand/kitto-symbol.png" type="image/png">
 <script>
@@ -256,22 +257,22 @@ html.gl-on .foot-n{visibility:hidden}
   .fan-info{min-width:0}
 }
 @media (max-width:560px){.svc-grid{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){
-  .hero-cue i{animation:none}.js .sig{clip-path:none}
-  /* sem animação: a trilha vira rolagem lateral nativa e o leque solta a altura fixa */
-  .track-pin{height:auto;min-height:0;overflow:visible;padding-block:7rem 5rem}
-  .track{position:relative;height:auto;overflow-x:auto;padding-top:0;scroll-snap-type:x mandatory}
-  .t-item,.t-quote{scroll-snap-align:start}
-  .y-0,.y-1,.y-2,.y-3{margin-top:0}
-  .fan-pin{height:auto;min-height:44rem}
-}
+html[data-motion="reduced"] .hero-cue i{animation:none}
+html[data-motion="reduced"].js .sig{clip-path:none}
+/* Sem animação: a trilha usa rolagem lateral nativa e o leque solta a altura fixa. */
+html[data-motion="reduced"] .track-pin{height:auto;min-height:0;overflow:visible;padding-block:7rem 5rem}
+html[data-motion="reduced"] .track{position:relative;height:auto;overflow-x:auto;padding-top:0;scroll-snap-type:x mandatory}
+html[data-motion="reduced"] .t-item,html[data-motion="reduced"] .t-quote{scroll-snap-align:start}
+html[data-motion="reduced"] .y-0,html[data-motion="reduced"] .y-1,html[data-motion="reduced"] .y-2,html[data-motion="reduced"] .y-3{margin-top:0}
+html[data-motion="reduced"] .fan-pin{height:auto;min-height:44rem}
+
 
 .gd-slot .kitto-sculpture{position:absolute;right:12%;bottom:6%;width:24%;height:32%;object-fit:contain;filter:drop-shadow(0 .5rem 1rem rgba(0,0,0,.3));animation:kitto-float 8s ease-in-out infinite;pointer-events:none}
 
 .mq.r1 span{font-family:var(--sans);font-weight:300;letter-spacing:-.04em;opacity:.5}
 .mq.r2 span{font-weight:700;letter-spacing:-.05em}
 @keyframes kitto-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-1.2rem) rotate(3deg)}}
-@media(prefers-reduced-motion:reduce){.gd-slot .kitto-sculpture{animation:none}}
+html[data-motion="reduced"] .gd-slot .kitto-sculpture{animation:none}
 .training-logo{display:block;width:min(100%,25rem);height:auto;margin:0 0 1.5rem}
 .training-reach{display:block;width:100%;height:auto;border-radius:var(--radius-m)}
 
@@ -281,7 +282,9 @@ html.gl-on .foot-n{visibility:hidden}
 :root[data-theme="light"] .client-logo img{filter:invert(1);mix-blend-mode:multiply}
 .clients-strip:hover .clients-track,.clients-strip:focus-within .clients-track{animation-play-state:paused}
 @keyframes clients-scroll{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.clients-track{animation:none}.clients-window{overflow-x:auto}.clients-group[aria-hidden="true"]{display:none}}
+html[data-motion="reduced"] .clients-track{animation:none}
+html[data-motion="reduced"] .clients-window{overflow-x:auto}
+html[data-motion="reduced"] .clients-group[aria-hidden="true"]{display:none}
 </style>
 </head>
 <body class="home">
@@ -300,7 +303,7 @@ html.gl-on .foot-n{visibility:hidden}
 
 <main>
   <section class="hero" id="top" aria-label="Abertura">
-    <div class="hero-slot" id="heroSlot" role="img" aria-label="Objeto 3D: monograma N em cerâmica preta sobre pedestal, com esferas e cubo"></div>
+    <div class="hero-slot" id="heroSlot" role="img" aria-label="Logo Kitto Creative em 3D sobre pedestal, com esferas e cubo"></div>
     <a class="hero-widget hero-fade" href="case.html#tld">
       <span class="label">Projeto em destaque</span>
       <span class="hw-thumb"><video class="media bw" src="media/tld-forticnapp.mp4" poster="media/tld-forticnapp.webp" muted loop playsinline preload="none" data-auto aria-label="Reel da TLD"></video></span>
@@ -481,16 +484,16 @@ html.gl-on .foot-n{visibility:hidden}
 
 <footer class="site-f"></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/vendor/gsap-3.12.5.min.js"></script>
+<script src="assets/vendor/ScrollTrigger-3.12.5.min.js"></script>
+<script src="assets/vendor/lenis-1.1.13.min.js"></script>
 <script src="assets/brand/brand.js"></script>
 <script src="assets/noxus.js"></script>
 <script src="assets/sites.js"></script>
 <script>
 (function(){
   const root = document.documentElement;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = window.NX_REDUCED_MOTION === true;
   const fine = matchMedia('(pointer: fine)').matches;
   const hasG = !!(window.gsap && window.ScrollTrigger);
   const lenis = window.NX_LENIS;
@@ -693,7 +696,7 @@ html.gl-on .foot-n{visibility:hidden}
 /* Leque: abre com o scroll (seção fixada), depois navega por scroll, setas, teclado, arrasto ou clique.
    Clique na peça ativa abre o case. */
 (function(){
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = window.NX_REDUCED_MOTION === true;
   const hasG = !!(window.gsap && window.ScrollTrigger);
   const sec = document.getElementById('fanSec'), fan = document.getElementById('fan');
   if (!fan) return;
@@ -791,7 +794,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 
 const root = document.documentElement;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = window.NX_REDUCED_MOTION === true;
 const NX = window.NX;
 const canvas = document.getElementById('gl');
 const BR = (window.NX_BRAND || {}).paths;
@@ -921,10 +924,29 @@ async function start(){
     still.add(grp); return grp;
   };
   pair(new THREE.CylinderGeometry(1.15, 1.15, .34, 96), HM.plinth, new THREE.WireframeGeometry(new THREE.CylinderGeometry(1.15, 1.15, .34, 28, 1)), [0, .17, 0]);
-  const heroN = pair(NG, HM.n, new THREE.WireframeGeometry(NGhost), [0, .34 + nH / 2, 0], [0, -.3, 0]);
-  const oGroup = new THREE.Group(); oGroup.position.set(2.05, 0, .55); oGroup.rotation.y = -.5; still.add(oGroup);
-  const oBottomGrp = pair(oBot, HM.oBot, new THREE.WireframeGeometry(oBotG)); still.remove(oBottomGrp); oGroup.add(oBottomGrp); oBottomGrp.visible = false;
-  const oTopGrp = pair(oTop, HM.oTop, new THREE.WireframeGeometry(oTopG)); still.remove(oTopGrp); oGroup.add(oTopGrp);
+  /* As duas linhas usam a arte original, com camadas que dão profundidade à marca. */
+  const logoLoader = new THREE.TextureLoader();
+  const logoMaterials = [];
+  const heroLogo = new THREE.Group();
+  function addLogoLine(name, width, y) {
+    const dark = logoLoader.load('assets/brand/kitto-stack-' + name + '-light.png');
+    const light = logoLoader.load('assets/brand/kitto-stack-' + name + '-dark.png');
+    [dark, light].forEach(tex => { tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; });
+    const front = new THREE.MeshBasicNodeMaterial({map:dark, transparent:true, alphaTest:.08, side:THREE.DoubleSide});
+    const side = new THREE.MeshBasicNodeMaterial({map:dark, color:0x57585c, transparent:true, alphaTest:.08, side:THREE.DoubleSide});
+    logoMaterials.push({front, side, dark, light});
+    const height = 2.15 * 291 / 1041;
+    const geometry = new THREE.PlaneGeometry(width, height);
+    for (let i = 0; i < 18; i++) {
+      const layer = new THREE.Mesh(geometry, i === 17 ? front : side);
+      layer.position.set(0, y, (i / 17 - .5) * .22);
+      heroLogo.add(layer);
+    }
+  }
+  const logoLineHeight = 2.15 * 291 / 1041;
+  addLogoLine('creative', 2.15, .34 + logoLineHeight / 2);
+  addLogoLine('kitto', 2.15 * 1045 / 1041, .34 + logoLineHeight * 1.35);
+  still.add(heroLogo);
   pair(new THREE.SphereGeometry(.24, 64, 48), HM.sphere, new THREE.WireframeGeometry(new THREE.SphereGeometry(.24, 12, 8)), [-1.5, .24, 1.05]);
   pair(new RoundedBoxGeometry(.62, .62, .62, 6, .07), HM.cube, new THREE.EdgesGeometry(new THREE.BoxGeometry(.62, .62, .62)), [-1.95, .31, -.55], [0, .55, 0]);
   still.add(contact(3.4, 0, 0, .5), contact(1.6, 2.05, .55, .6), contact(.8, -1.5, 1.05, .6), contact(1.4, -1.95, -.55, .5));
@@ -1169,6 +1191,10 @@ async function start(){
       m.clearcoatRoughness = p.clearcoatRoughness !== undefined ? p.clearcoatRoughness : .3;
     });
     lineMat.color.setHex(P.line); lineMat.opacity = P.lineOp;
+    logoMaterials.forEach(({front, side, dark, light}) => {
+      front.map = side.map = t === 'dark' ? dark : light;
+      front.needsUpdate = side.needsUpdate = true;
+    });
     decorativeGlass.color.setHex(t === 'dark' ? 0xF4F8FF : 0xD9E7F2);
     footN.material = t === 'dark' ? footLightMaterial : footMaterial;
     themeGD(t);
@@ -1209,9 +1235,6 @@ async function start(){
       if (!drag){ vel *= .94; rotY += vel; if (!reduce && performance.now() - lastInput > 1500) rotY += dt * .12; }
       still.rotation.y = rotY + ptx * .25;
       hero.rotation.x = .18 + pty * .06;
-      const bob = reduce ? 0 : Math.sin(t * 1.1) * .05;
-      oTopGrp.position.y = .16 + bob;
-      oTopGrp.rotation.z = reduce ? 0 : Math.sin(t * .8) * .04;
       key.position.set(hero.position.x - 3.6 * hp.sc, hero.position.y + 6.8 * hp.sc, 4.2 * hp.sc);
       key.target.position.copy(hero.position);
       const b = 4.4 * hp.sc, cam = key.shadow.camera;

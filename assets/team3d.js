@@ -12,7 +12,7 @@ const T = window.NX_TEAM || [];
 const N = T.length;
 const stage = document.getElementById('stage');
 const canvas = document.getElementById('teamGL');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = window.NX_REDUCED_MOTION === true;
 const BR = (window.NX_BRAND || {}).paths || {};
 
 /* medidas do card em unidades da cena */

@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap">
+<script src="assets/motion.js"></script>
 <link rel="stylesheet" href="assets/noxus.css">
 <link rel="icon" href="assets/brand/kitto-symbol.png" type="image/png">
 <script>try{if(localStorage.getItem('nx-theme')==='light')document.documentElement.setAttribute('data-theme','light');if(sessionStorage.getItem('nx-nav'))document.documentElement.classList.add('enter')}catch(e){}
@@ -128,7 +129,7 @@ html.team-3d .page-h,html.team-3d #lista{display:none}
   .st-hint{display:none}
 }
 @media (max-width:360px){.team{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.prof-in{transition:none}.st-load i{animation:none}}
+html[data-motion="reduced"] .prof-in{transition:none}html[data-motion="reduced"] .st-load i{animation:none}
 </style>
 </head>
 <body>
@@ -206,7 +207,7 @@ html.team-3d .page-h,html.team-3d #lista{display:none}
 
 <footer class="site-f"></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/vendor/lenis-1.1.13.min.js"></script>
 <script src="assets/brand/brand.js"></script>
 <script src="assets/team.js"></script>
 <script src="assets/cases.js"></script>
@@ -215,7 +216,7 @@ html.team-3d .page-h,html.team-3d #lista{display:none}
 (function(){
   const T = window.NX_TEAM || [], C = window.NX_CASES || [];
   const root = document.documentElement;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = window.NX_REDUCED_MOTION === true;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const pad = n => String(n).padStart(2, '0');
   const teamEl = document.getElementById('team'), prof = document.getElementById('prof'), perfil = document.getElementById('perfil');

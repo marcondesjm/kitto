@@ -15,7 +15,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const SITES = window.NX_SITES || [];
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = window.NX_REDUCED_MOTION === true;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const pad = n => String(n).padStart(2, '0');
 const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;

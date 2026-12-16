@@ -3,7 +3,7 @@
 (function(){
   const root = document.documentElement;
   root.classList.add('js');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = window.NX_REDUCED_MOTION === true;
   /* nome da página sem .html: funciona no servidor local (/equipe.html) e na Vercel (/equipe) */
   const pname = s => (s || '').toLowerCase().replace(/\.html$/, '') || 'index';
   const page = pname(location.pathname.split('/').pop());
@@ -47,11 +47,16 @@
         '<nav class="foot-col l" aria-label="Rodapé"><span class="label">Páginas</span>' + PAGES.map(([h, t]) => '<a href="' + h + '">' + t + '</a>').join('') + '</nav>' +
         '<div class="foot-mid" data-foot-slot><span class="foot-n nmark" aria-hidden="true"></span></div>' +
         '<div class="foot-col r"><span class="label">Siga</span><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">Behance</a></div>' +
-        '<div class="foot-bot"><span class="label">© 2026 Kitto Creative · São Paulo, BR</span><span class="label">Entre em contato</span><span class="label">Agora em São Paulo, BR <span data-clock>--:--</span></span></div>' +
+      '<div class="foot-bot"><span class="label">© 2026 Kitto Creative · São Paulo, BR</span><button class="motion-toggle label" type="button">' + (reduce ? 'Ativar animações' : 'Reduzir movimento') + '</button><span class="label">Agora em São Paulo, BR <span data-clock>--:--</span></span></div>' +
       '</div>' +
     '</footer>';
   const oldF = document.querySelector('.site-f');
   if (oldF) oldF.replaceWith(...ft.childNodes); else document.body.append(...ft.childNodes);
+
+  document.querySelector('.motion-toggle').addEventListener('click', () => {
+    try { localStorage.setItem('nx-motion', reduce ? 'full' : 'reduced'); } catch (e) {}
+    location.reload();
+  });
 
   /* cortina de saída */
   const curtain = document.createElement('div');
