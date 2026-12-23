@@ -265,17 +265,6 @@ a.row:hover .h3{font-family:var(--serif);font-weight:400}
 .tbl td{padding:1.15rem 1rem 1.15rem 0;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl td:first-child{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
 
-/* mock de kanban (Modality) */
-.kb-wrap{overflow-x:auto;max-width:100%}
-.kb{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:.6rem;padding:.8rem;background:var(--pure);border:1px solid var(--line);border-radius:1rem;color:var(--black);font-size:13px;min-width:640px}
-.kb-col{display:grid;align-content:start;gap:.5rem;min-height:15rem;padding:.5rem;border-radius:.7rem;background:var(--paper)}
-.kb-h{display:flex;justify-content:space-between;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--grey-4);padding:2px 2px 6px}
-.kb-card{display:grid;gap:4px;padding:.65rem;background:var(--pure);border:1px solid var(--line);border-radius:.5rem;cursor:pointer;transition:border-color .3s,transform .4s var(--ease)}
-.kb-card:hover{border-color:var(--black);transform:translateY(-1px)}
-.kb-card b{font-weight:600;font-size:13px;line-height:1.3}
-.kb-card span{font-size:11.5px;color:var(--grey-4)}
-.kb-card .urg{justify-self:start;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--black);color:var(--paper);padding:2px 6px;border-radius:4px}
-.kb-card.moving{border-color:var(--black)}
 
 /* aviso de redirecionamento */
 .notice{position:relative;z-index:55;background:var(--black);color:var(--paper);font-size:var(--t-small)}

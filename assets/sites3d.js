@@ -63,7 +63,7 @@ function buildUI(sec, list){
     card.innerHTML = `<div class="top"><span class="label sites-count">Site ${pad(i + 1)} / ${pad(list.length)}</span><span class="label">${esc(s.year)}</span></div>` +
       `<h3>${esc(s.name)}</h3><span class="label">${esc(s.kind)}</span><p>${esc(s.summary)}</p>` +
       `<div class="row"><span class="label scrub">${esc(s.domain)}</span>` +
-      (s.live ? `<a class="sites-go arrow" href="${esc(s.url)}" target="_blank" rel="noopener">Visitar site ↗</a>` : `<span class="sites-go" aria-disabled="true">No ar em breve</span>`) + '</div>';
+      (s.live && s.url ? `<a class="sites-go arrow" href="${esc(s.url)}" target="_blank" rel="noopener">Visitar site ↗</a>` : '') + '</div>';
     [...nav.querySelectorAll('button')].forEach(b => b.classList.toggle('on', +b.dataset.i === i));
   };
   fill(0);

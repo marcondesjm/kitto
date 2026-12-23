@@ -13,7 +13,7 @@
 })();
 
 /* Kitto Creative · camada compartilhada v2
-   Monta cabeçalho, menu sobreposto, cortina e rodapé; scroll suave; revelações; cópia; relógio; kanban. */
+   Monta cabeçalho, menu sobreposto, cortina e rodapé; scroll suave; revelações; cópia; relógio. */
 (function(){
   const root = document.documentElement;
   root.classList.add('js');
@@ -24,7 +24,7 @@
   const PAGES = [
     ['index.html', 'Home'],
     ['trabalhos.html', 'Projetos'],
-    ['index.html#modality', 'Igreja Criativa'],
+    ['index.html#igreja-criativa', 'Igreja Criativa'],
     [null, 'Palestras'],
     [null, 'O Valor de uma Marca'],
     ['sobre.html', 'Sobre'],
@@ -200,20 +200,4 @@
   const tick = () => document.querySelectorAll('[data-clock]').forEach(c => c.textContent = fmt.format(new Date()));
   tick(); setInterval(tick, 20000);
 
-  /* kanban: clique avança o card; um card anda sozinho */
-  document.querySelectorAll('[data-kanban]').forEach(kb => {
-    const cols = Array.from(kb.querySelectorAll('.kb-col'));
-    const count = () => cols.forEach(c => { const n = c.querySelector('.kb-h span'); if (n) n.textContent = c.querySelectorAll('.kb-card').length; });
-    const advance = card => {
-      const i = cols.findIndex(c => c.contains(card)), next = cols[(i + 1) % cols.length];
-      const from = card.getBoundingClientRect();
-      next.querySelector('.kb-h').after(card);
-      const to = card.getBoundingClientRect();
-      if (!reduce) card.animate([{transform:`translate(${from.left - to.left}px,${from.top - to.top}px)`}, {transform:'translate(0,0)'}], {duration:750, easing:'cubic-bezier(.65,.05,0,1)'});
-      count();
-    };
-    kb.addEventListener('click', e => { const c = e.target.closest('.kb-card'); if (c) advance(c); });
-    const auto = kb.querySelector('.kb-card.moving');
-    if (auto && !reduce) setInterval(() => { if (!document.hidden) advance(auto); }, 2800);
-  });
 })();

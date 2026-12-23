@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap">
 <script src="assets/motion.js"></script>
-<link rel="stylesheet" href="assets/noxus.css">
+<link rel="stylesheet" href="assets/noxus.css?v=20261223-sem-produto">
 <link rel="icon" href="assets/brand/kitto-symbol.png" type="image/png">
 <script>try{if(localStorage.getItem('nx-theme')==='light')document.documentElement.setAttribute('data-theme','light');if(sessionStorage.getItem('nx-nav'))document.documentElement.classList.add('enter')}catch(e){}
 /* palco 3D só onde há WebGPU ou WebGL 2; sem isso a página usa a grade */
@@ -133,13 +133,10 @@ html[data-motion="reduced"] .prof-in{transition:none}html[data-motion="reduced"]
 </style>
 </head>
 <body>
-<div class="notice" id="notice" hidden>
-  <div class="container"><span>Você chegou por renanslima.com.br. O portfólio do Renan agora faz parte da Kitto Creative.</span><button type="button" id="noticeX">Fechar</button></div>
-</div>
 <header class="site-h">
   <div class="container">
     <a class="brand" href="index.html">Kitto Creative</a>
-    <nav class="nav" aria-label="Principal"><a href="trabalhos.html">Trabalhos</a><a href="modality.html">Modality</a><a href="sobre.html">Sobre</a><a href="equipe.html" aria-current="page">Equipe</a><a href="contato.html">Contato</a></nav>
+    <nav class="nav" aria-label="Principal"><a href="trabalhos.html">Projetos</a><a href="sobre.html">Sobre</a><a href="equipe.html" aria-current="page">Equipe</a><a href="contato.html">Contato</a></nav>
   </div>
 </header>
 
@@ -150,9 +147,9 @@ html[data-motion="reduced"] .prof-in{transition:none}html[data-motion="reduced"]
     <div class="st-load" aria-hidden="true"><i class="nmark"></i></div>
     <div class="st-ui">
       <div class="st-head">
-        <span class="label">Equipe · <span id="stCount">00</span> pessoas</span>
+        <span class="label">Equipe · <span id="stCount">00</span> áreas</span>
         <h1 class="display">Quem faz a <em>Kitto</em></h1>
-        <p>Escolha uma pessoa para trazer o card para a frente. Clique de novo para virar e ler o currículo.</p>
+        <p>Explore as áreas criativas da Kitto. Clique em um card para conhecer mais.</p>
       </div>
       <div class="st-modes" role="group" aria-label="Arranjo da equipe">
         <button type="button" data-mode="fila" aria-pressed="false">Fila</button>
@@ -161,20 +158,20 @@ html[data-motion="reduced"] .prof-in{transition:none}html[data-motion="reduced"]
         <button type="button" data-mode="pilha" aria-pressed="false">Pilha</button>
       </div>
       <div class="st-bottom">
-        <div class="st-roster" id="stRoster" role="group" aria-label="Pessoas da equipe"></div>
+        <div class="st-roster" id="stRoster" role="group" aria-label="Áreas criativas"></div>
         <div class="st-focus" id="stFocus" aria-live="polite">
           <span class="label" id="stIdx"></span>
           <b id="stName"></b>
           <span class="r" id="stRole"></span>
           <div class="btn-row">
-            <button class="btn-o" type="button" id="stFlip" aria-pressed="false">Ver currículo</button>
+            <button class="btn-o" type="button" id="stFlip" aria-pressed="false">Conhecer área</button>
             <a class="btn" href="#perfil" id="stCv">Perfil completo</a>
           </div>
         </div>
       </div>
     </div>
     <button class="st-x" type="button" id="stClose" aria-label="Voltar para toda a equipe">✕</button>
-    <span class="st-hint label">Arraste para girar · clique numa pessoa</span>
+    <span class="st-hint label">Arraste para girar · clique em um card</span>
   </section>
 
   <section class="page-h" id="equipe">
@@ -182,14 +179,14 @@ html[data-motion="reduced"] .prof-in{transition:none}html[data-motion="reduced"]
       <div class="sec-label"><span class="label">Equipe</span></div>
       <div class="sec-body">
         <h1 class="display" data-lines>Quem faz a <em>Kitto</em></h1>
-        <p class="lead">Um time pequeno e perto de cada projeto: direção de arte, social media, motion e produto, de São Paulo, BR. Escolha uma pessoa para ver o perfil.</p>
+        <p class="lead">Um time pequeno e perto de cada projeto: direção de arte, social media, motion e produto, de São Paulo, BR. Escolha uma área para saber mais.</p>
       </div>
     </div>
   </section>
 
   <section class="sec" id="lista" style="padding-top:0">
     <div class="container">
-      <div class="team" id="team" role="list" aria-label="Pessoas da equipe"></div>
+      <div class="team" id="team" role="list" aria-label="Áreas criativas"></div>
     </div>
   </section>
 
@@ -308,12 +305,9 @@ html[data-motion="reduced"] .prof-in{transition:none}html[data-motion="reduced"]
   const in3d = root.classList.contains('team-3d');
   show(hit ? start.s : (T[0] && T[0].slug), {first:true, scroll: hit && (!in3d || !!start.sec), sec:start.sec, source: hit ? 'hash' : 'init'});
 
-  const n = document.getElementById('notice');
-  if (/[?&]de=renanslima/.test(location.search)) n.hidden = false;
-  document.getElementById('noticeX').addEventListener('click', () => n.hidden = true);
 })();
 </script>
-<script src="assets/noxus.js"></script>
+<script src="assets/noxus.js?v=20261223-sem-produto"></script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.webgpu.js",

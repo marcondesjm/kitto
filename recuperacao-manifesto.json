@@ -11,11 +11,6 @@
       "type": "text/html",
       "source": "https://noxusdigital.com/trabalhos.html"
     },
-    "modality.html": {
-      "bytes": 18778,
-      "type": "text/html",
-      "source": "https://noxusdigital.com/modality.html"
-    },
     "sobre.html": {
       "bytes": 11688,
       "type": "text/html",
@@ -216,16 +211,6 @@
       "type": "application/javascript",
       "source": "https://noxusdigital.com/assets/cases.js"
     },
-    "media/modality-reel.mp4": {
-      "bytes": 105279,
-      "type": "application/octet-stream",
-      "source": "https://noxusdigital.com/media/modality-reel.mp4"
-    },
-    "media/modality-reel.webp": {
-      "bytes": 7996,
-      "type": "application/octet-stream",
-      "source": "https://noxusdigital.com/media/modality-reel.webp"
-    },
     "assets/team.js": {
       "bytes": 4044,
       "type": "application/javascript",
@@ -255,66 +240,6 @@
       "bytes": 118852,
       "type": "image/webp",
       "source": "https://noxusdigital.com/media/redburger-fig-03.webp"
-    },
-    "media/sites/claquete-desktop.mp4": {
-      "bytes": 4867206,
-      "type": "video/mp4",
-      "source": "https://noxusdigital.com/media/sites/claquete-desktop.mp4"
-    },
-    "media/sites/claquete-desktop-lite.mp4": {
-      "bytes": 2975361,
-      "type": "video/mp4",
-      "source": "https://noxusdigital.com/media/sites/claquete-desktop-lite.mp4"
-    },
-    "media/sites/claquete-desktop.webp": {
-      "bytes": 63706,
-      "type": "image/webp",
-      "source": "https://noxusdigital.com/media/sites/claquete-desktop.webp"
-    },
-    "media/sites/claquete-mobile.mp4": {
-      "bytes": 2514221,
-      "type": "video/mp4",
-      "source": "https://noxusdigital.com/media/sites/claquete-mobile.mp4"
-    },
-    "media/sites/claquete-mobile.webp": {
-      "bytes": 40516,
-      "type": "image/webp",
-      "source": "https://noxusdigital.com/media/sites/claquete-mobile.webp"
-    },
-    "media/sites/belaforma-desktop.mp4": {
-      "bytes": 5733864,
-      "type": "video/mp4",
-      "source": "https://noxusdigital.com/media/sites/belaforma-desktop.mp4"
-    },
-    "media/sites/belaforma-desktop-lite.mp4": {
-      "bytes": 3380737,
-      "type": "video/mp4",
-      "source": "https://noxusdigital.com/media/sites/belaforma-desktop-lite.mp4"
-    },
-    "media/sites/belaforma-desktop.webp": {
-      "bytes": 60150,
-      "type": "image/webp",
-      "source": "https://noxusdigital.com/media/sites/belaforma-desktop.webp"
-    },
-    "media/sites/belaforma-mobile.mp4": {
-      "bytes": 3094290,
-      "type": "video/mp4",
-      "source": "https://noxusdigital.com/media/sites/belaforma-mobile.mp4"
-    },
-    "media/sites/belaforma-mobile.webp": {
-      "bytes": 30684,
-      "type": "image/webp",
-      "source": "https://noxusdigital.com/media/sites/belaforma-mobile.webp"
-    },
-    "media/renan-retrato.webp": {
-      "bytes": 115742,
-      "type": "image/webp",
-      "source": "https://noxusdigital.com/media/renan-retrato.webp"
-    },
-    "media/amanda-retrato.webp": {
-      "bytes": 93408,
-      "type": "image/webp",
-      "source": "https://noxusdigital.com/media/amanda-retrato.webp"
     }
   },
   "failures": {}

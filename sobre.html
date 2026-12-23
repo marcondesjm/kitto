@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sobre · Kitto Creative</title>
-<meta name="description" content="A Kitto Creative é uma agência de São Paulo, BR que junta direção de arte, social media, motion, sites e o Modality, seu produto para agências.">
+<meta name="description" content="A Kitto Creative é uma agência de São Paulo, BR que junta direção de arte, social media, motion, sites e treinamento para equipes de comunicação.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap">
 <script src="assets/motion.js"></script>
-<link rel="stylesheet" href="assets/noxus.css">
+<link rel="stylesheet" href="assets/noxus.css?v=20261223-sem-produto">
 <link rel="icon" href="assets/brand/kitto-symbol.png" type="image/png">
 <script>try{if(localStorage.getItem('nx-theme')==='light')document.documentElement.setAttribute('data-theme','light');if(sessionStorage.getItem('nx-nav'))document.documentElement.classList.add('enter')}catch(e){}</script>
 <style>
@@ -32,9 +32,6 @@
 .brands a:hover,.brands a:focus-visible{color:var(--black)}
 .brands a:nth-child(3n+2){font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
 .credit-note{margin-top:1.6rem}
-.mod .grid{row-gap:2rem;align-items:center}
-.mod-t{grid-column:1/7;display:grid;gap:1.3rem;align-content:start}
-.mod-v{grid-column:8/13;position:relative;aspect-ratio:9/16;max-height:34rem;justify-self:end;width:min(100%,19rem);border-radius:var(--radius-m);overflow:hidden;background:var(--grey-1)}
 .crew{display:flex;flex-wrap:wrap;gap:var(--gap)}
 .crew a{display:flex;align-items:center;gap:.9rem;text-decoration:none;padding:.6rem 1.2rem .6rem .6rem;border:1px solid var(--line);border-radius:999px;transition:border-color .5s var(--ease)}
 .crew a:hover{border-color:var(--black)}
@@ -48,8 +45,6 @@
 @media (max-width:991px){
   .nums{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr 1fr}
-  .mod-t,.mod-v{grid-column:1/-1}
-  .mod-v{justify-self:start}
   .end .h2,.end .btn-row{grid-column:1/-1;justify-content:flex-start}
 }
 @media (max-width:560px){.steps{grid-template-columns:1fr}}
@@ -59,7 +54,7 @@
 <header class="site-h">
   <div class="container">
     <a class="brand" href="index.html">Kitto Creative</a>
-    <nav class="nav" aria-label="Principal"><a href="trabalhos.html">Trabalhos</a><a href="modality.html">Modality</a><a href="sobre.html" aria-current="page">Sobre</a><a href="equipe.html">Equipe</a><a href="contato.html">Contato</a></nav>
+    <nav class="nav" aria-label="Principal"><a href="trabalhos.html">Projetos</a><a href="sobre.html" aria-current="page">Sobre</a><a href="equipe.html">Equipe</a><a href="contato.html">Contato</a></nav>
   </div>
 </header>
 
@@ -69,7 +64,7 @@
       <div class="sec-label"><span class="label">Sobre a Kitto</span></div>
       <div class="sec-body">
         <h1 class="display" data-lines>Uma agência <em>digital</em> de São Paulo, BR</h1>
-        <p class="lead">A Kitto Creative junta direção de arte, social media, motion, sites e um produto próprio, o Modality. Nasceu do trabalho do Renan com marcas, eventos e empresas de tecnologia, e cresce como um time pequeno, perto de cada projeto.</p>
+        <p class="lead">A Kitto Creative junta direção de arte, social media, motion, sites e treinamento para equipes de comunicação. Trabalha perto de cada projeto, criando para marcas, eventos e empresas de tecnologia.</p>
       </div>
     </div>
   </section>
@@ -111,7 +106,7 @@
           <li class="rv"><span class="n">01</span><h3>Imersão</h3><p>Briefing, referências e conversa com quem vive a marca no dia a dia.</p></li>
           <li class="rv"><span class="n">02</span><h3>Direção</h3><p>Um conceito visual e as regras que todas as peças vão seguir.</p></li>
           <li class="rv"><span class="n">03</span><h3>Produção</h3><p>Peças, vídeos e sites saindo do mesmo sistema, prontos para cada formato.</p></li>
-          <li class="rv"><span class="n">04</span><h3>Rotina</h3><p>Calendário, aprovação e entrega organizados no Modality, com tudo visível para o cliente.</p></li>
+          <li class="rv"><span class="n">04</span><h3>Rotina</h3><p>Calendário, aprovação e entrega organizados em um só fluxo, com tudo visível para o cliente.</p></li>
         </ol>
       </div>
     </div>
@@ -127,17 +122,6 @@
     </div>
   </section>
 
-  <section class="sec mod">
-    <div class="container grid">
-      <div class="mod-t">
-        <span class="label">Nosso produto</span>
-        <h2 class="h2">O <em>Modality</em></h2>
-        <p class="lead">É o sistema que a Kitto usa para organizar demandas, aprovações e calendário, e que oferecemos para outras agências organizarem a própria rotina.</p>
-        <div class="btn-row"><a class="btn" href="modality.html">Conhecer o Modality</a><a class="btn-o" href="https://www.modality.com.br" target="_blank" rel="noopener">modality.com.br</a></div>
-      </div>
-      <div class="mod-v rv"><video class="media" src="media/modality-reel.mp4" poster="media/modality-reel.webp" muted loop playsinline preload="none" data-auto aria-label="Telas do Modality"></video></div>
-    </div>
-  </section>
 
   <section class="sec">
     <div class="container grid">
@@ -186,6 +170,6 @@
     '<a href="equipe.html#' + esc(m.slug) + '"><span class="av">' + (m.photo ? '<img src="' + esc(m.photo) + '" alt="" loading="lazy">' : esc(m.name.charAt(0))) + '</span><span><b>' + esc(m.name) + '</b><span class="r">' + esc(m.role) + '</span></span></a>').join('');
 })();
 </script>
-<script src="assets/noxus.js"></script>
+<script src="assets/noxus.js?v=20261223-sem-produto"></script>
 </body>
 </html>
