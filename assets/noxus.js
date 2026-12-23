@@ -35,14 +35,10 @@
   const pageLink = (href, label, animated = false) => '<a' +
     (href ? ' href="' + href + '"' + cur(href) : ' aria-disabled="true"') + '>' +
     (animated ? '<span>' + label + '</span>' : label) + '</a>';
-  // Substituir pelas URLs dos perfis oficiais quando forem fornecidas.
   const SOCIAL_LINKS = [
-    ['Facebook', 'https://www.facebook.com/'],
-    ['Pinterest', 'https://www.pinterest.com/'],
-    ['Instagram', 'https://www.instagram.com/'],
-    ['LinkedIn', 'https://www.linkedin.com/'],
-    ['Behance', 'https://www.behance.net/'],
-    ['Google', 'https://www.google.com/']
+    ['Instagram', 'https://www.instagram.com/kittocreative'],
+    ['LinkedIn', 'https://br.linkedin.com/in/kitto-vinicius-66aa6b19b'],
+    ['Behance', 'https://www.behance.net/kitoalmeida']
   ];
 
   /* cabeçalho + menu (logo exportada do Figma em assets/brand/brand.js) */
@@ -60,7 +56,7 @@
     '<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">' +
       '<div class="menu-pics" aria-hidden="true"><div><img src="assets/projetos/capas/zoe.webp" alt="" loading="lazy"></div><div><img src="assets/projetos/capas/bora-brownie.webp" alt="" loading="lazy"></div><div><img src="assets/projetos/capas/alpha-domus.webp" alt="" loading="lazy"></div><div><img src="assets/projetos/capas/ibpaz-tampa-dezembro.webp" alt="" loading="lazy"></div></div>' +
       '<nav class="menu-nav" aria-label="Páginas">' + PAGES.map(([h, t]) => pageLink(h, t, true)).join('') + '</nav>' +
-      '<div class="menu-meta label"><a href="contato.html">Entre em contato</a><a href="#">Instagram</a><a href="#">LinkedIn</a></div>' +
+      '<div class="menu-meta label"><a href="contato.html">Entre em contato</a><a href="https://www.instagram.com/kittocreative" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://br.linkedin.com/in/kitto-vinicius-66aa6b19b" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.behance.net/kitoalmeida" target="_blank" rel="noopener noreferrer">Behance</a></div>' +
     '</div>';
   const old = document.querySelector('.site-h');
   if (old) old.replaceWith(...hdr.childNodes); else document.body.prepend(...hdr.childNodes);
