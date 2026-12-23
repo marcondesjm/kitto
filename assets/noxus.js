@@ -36,9 +36,12 @@
     (href ? ' href="' + href + '"' + cur(href) : ' aria-disabled="true"') + '>' +
     (animated ? '<span>' + label + '</span>' : label) + '</a>';
   const SOCIAL_LINKS = [
+    ['Facebook', 'https://www.facebook.com/kittocreative'],
+    ['Pinterest', null],
     ['Instagram', 'https://www.instagram.com/kittocreative'],
     ['LinkedIn', 'https://br.linkedin.com/in/kitto-vinicius-66aa6b19b'],
-    ['Behance', 'https://www.behance.net/kitoalmeida']
+    ['Behance', 'https://www.behance.net/kitoalmeida'],
+    ['Google', null]
   ];
 
   /* cabeçalho + menu (logo exportada do Figma em assets/brand/brand.js) */
@@ -56,7 +59,7 @@
     '<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">' +
       '<div class="menu-pics" aria-hidden="true"><div><img src="assets/projetos/capas/zoe.webp" alt="" loading="lazy"></div><div><img src="assets/projetos/capas/bora-brownie.webp" alt="" loading="lazy"></div><div><img src="assets/projetos/capas/alpha-domus.webp" alt="" loading="lazy"></div><div><img src="assets/projetos/capas/ibpaz-tampa-dezembro.webp" alt="" loading="lazy"></div></div>' +
       '<nav class="menu-nav" aria-label="Páginas">' + PAGES.map(([h, t]) => pageLink(h, t, true)).join('') + '</nav>' +
-      '<div class="menu-meta label"><a href="contato.html">Entre em contato</a><a href="https://www.instagram.com/kittocreative" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://br.linkedin.com/in/kitto-vinicius-66aa6b19b" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.behance.net/kitoalmeida" target="_blank" rel="noopener noreferrer">Behance</a></div>' +
+      '<div class="menu-meta label"><a href="contato.html">Entre em contato</a><a href="https://www.facebook.com/kittocreative" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.instagram.com/kittocreative" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://br.linkedin.com/in/kitto-vinicius-66aa6b19b" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.behance.net/kitoalmeida" target="_blank" rel="noopener noreferrer">Behance</a></div>' +
     '</div>';
   const old = document.querySelector('.site-h');
   if (old) old.replaceWith(...hdr.childNodes); else document.body.prepend(...hdr.childNodes);
@@ -70,7 +73,7 @@
         '<h2 class="foot-title">Seu sucesso,<br><em>nossa maior</em> conquista.</h2>' +
         '<nav class="foot-col l" aria-label="Rodapé"><span class="label">Páginas</span>' + PAGES.map(([h, t]) => pageLink(h, t)).join('') + '</nav>' +
         '<div class="foot-mid" data-foot-slot><span class="foot-n nmark" aria-hidden="true"></span></div>' +
-        '<nav class="foot-col r" aria-label="Redes sociais"><span class="label">Siga</span>' + SOCIAL_LINKS.map(([label, href]) => '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' + label + '</a>').join('') + '</nav>' +
+        '<nav class="foot-col r" aria-label="Redes sociais"><span class="label">Siga</span>' + SOCIAL_LINKS.map(([label, href]) => href ? '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' + label + '</a>' : '<span aria-disabled="true">' + label + '</span>').join('') + '</nav>' +
       '<div class="foot-bot"><span class="label">© 2026 Kitto Creative · São Paulo, BR</span><button class="motion-toggle label" type="button">' + (reduce ? 'Ativar animações' : 'Reduzir movimento') + '</button><span class="label">Agora em São Paulo, BR <span data-clock>--:--</span></span></div>' +
       '</div>' +
     '</footer>';
