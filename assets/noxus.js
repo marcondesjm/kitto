@@ -1,3 +1,17 @@
+/* Exibe uma arte provisória quando uma imagem de projeto não está disponível. */
+(function () {
+  function fallback(img) {
+    if (!(img instanceof HTMLImageElement) || img.dataset.fallbackApplied || !img.getAttribute('src') || !img.getAttribute('src').includes('media/')) return;
+    img.dataset.fallbackApplied = 'true';
+    img.src = 'assets/em-desenvolvimento.svg';
+    img.alt = 'Imagem em desenvolvimento';
+  }
+  document.addEventListener('error', function (event) { fallback(event.target); }, true);
+  document.querySelectorAll('img').forEach(function (img) {
+    if (img.complete && img.naturalWidth === 0) fallback(img);
+  });
+})();
+
 /* Kitto Creative · camada compartilhada v2
    Monta cabeçalho, menu sobreposto, cortina e rodapé; scroll suave; revelações; cópia; relógio; kanban. */
 (function(){
@@ -9,13 +23,27 @@
   const page = pname(location.pathname.split('/').pop());
   const PAGES = [
     ['index.html', 'Home'],
-    ['trabalhos.html', 'Trabalhos'],
-    ['modality.html', 'Igreja Criativa'],
+    ['trabalhos.html', 'Projetos'],
+    ['index.html#modality', 'Igreja Criativa'],
+    [null, 'Palestras'],
+    [null, 'O Valor de uma Marca'],
     ['sobre.html', 'Sobre'],
     ['equipe.html', 'Equipe'],
     ['contato.html', 'Contato']
   ];
   const cur = h => pname(h) === page ? ' aria-current="page"' : '';
+  const pageLink = (href, label, animated = false) => '<a' +
+    (href ? ' href="' + href + '"' + cur(href) : ' aria-disabled="true"') + '>' +
+    (animated ? '<span>' + label + '</span>' : label) + '</a>';
+  // Substituir pelas URLs dos perfis oficiais quando forem fornecidas.
+  const SOCIAL_LINKS = [
+    ['Facebook', 'https://www.facebook.com/'],
+    ['Pinterest', 'https://www.pinterest.com/'],
+    ['Instagram', 'https://www.instagram.com/'],
+    ['LinkedIn', 'https://www.linkedin.com/'],
+    ['Behance', 'https://www.behance.net/'],
+    ['Google', 'https://www.google.com/']
+  ];
 
   /* cabeçalho + menu (logo exportada do Figma em assets/brand/brand.js) */
   const B = window.NX_BRAND || {};
@@ -30,9 +58,9 @@
       '<button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>' +
     '</header>' +
     '<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">' +
-      '<div class="menu-pics" aria-hidden="true"><div><img src="media/purgatorio-2.webp" alt="" loading="lazy"></div><div><img src="media/royal-3.webp" alt="" loading="lazy"></div><div><img src="media/corona-3.webp" alt="" loading="lazy"></div><div><img src="media/redburger-fig-03.webp" alt="" loading="lazy"></div></div>' +
-      '<nav class="menu-nav" aria-label="Páginas">' + PAGES.map(([h, t]) => '<a href="' + h + '"' + cur(h) + '><span>' + t + '</span></a>').join('') + '</nav>' +
-      '<div class="menu-meta label"><a href="contato.html">Entre em contato</a><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="https://www.modality.com.br" target="_blank" rel="noopener">modality.com.br</a></div>' +
+      '<div class="menu-pics" aria-hidden="true"><div><img src="assets/projetos/capas/zoe.webp" alt="" loading="lazy"></div><div><img src="assets/projetos/capas/bora-brownie.webp" alt="" loading="lazy"></div><div><img src="assets/projetos/capas/alpha-domus.webp" alt="" loading="lazy"></div><div><img src="assets/projetos/capas/ibpaz-tampa-dezembro.webp" alt="" loading="lazy"></div></div>' +
+      '<nav class="menu-nav" aria-label="Páginas">' + PAGES.map(([h, t]) => pageLink(h, t, true)).join('') + '</nav>' +
+      '<div class="menu-meta label"><a href="contato.html">Entre em contato</a><a href="#">Instagram</a><a href="#">LinkedIn</a></div>' +
     '</div>';
   const old = document.querySelector('.site-h');
   if (old) old.replaceWith(...hdr.childNodes); else document.body.prepend(...hdr.childNodes);
@@ -44,9 +72,9 @@
       '<div class="foot-panel dark">' +
         '<span class="foot-tab nmark" aria-hidden="true"></span>' +
         '<h2 class="foot-title">Seu sucesso,<br><em>nossa maior</em> conquista.</h2>' +
-        '<nav class="foot-col l" aria-label="Rodapé"><span class="label">Páginas</span>' + PAGES.map(([h, t]) => '<a href="' + h + '">' + t + '</a>').join('') + '</nav>' +
+        '<nav class="foot-col l" aria-label="Rodapé"><span class="label">Páginas</span>' + PAGES.map(([h, t]) => pageLink(h, t)).join('') + '</nav>' +
         '<div class="foot-mid" data-foot-slot><span class="foot-n nmark" aria-hidden="true"></span></div>' +
-        '<div class="foot-col r"><span class="label">Siga</span><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">Behance</a></div>' +
+        '<nav class="foot-col r" aria-label="Redes sociais"><span class="label">Siga</span>' + SOCIAL_LINKS.map(([label, href]) => '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' + label + '</a>').join('') + '</nav>' +
       '<div class="foot-bot"><span class="label">© 2026 Kitto Creative · São Paulo, BR</span><button class="motion-toggle label" type="button">' + (reduce ? 'Ativar animações' : 'Reduzir movimento') + '</button><span class="label">Agora em São Paulo, BR <span data-clock>--:--</span></span></div>' +
       '</div>' +
     '</footer>';

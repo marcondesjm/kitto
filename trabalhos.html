@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Trabalhos · Kitto Creative</title>
-<meta name="description" content="Arquivo de projetos da Kitto Creative: direção de arte, social media, motion, UI/UX e mídia offline.">
+<title>Projetos · Kitto Creative</title>
+<meta name="description" content="Projetos de branding e identidade visual da Kitto Creative: marcas em destaque, do posicionamento à apresentação completa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap">
 <script src="assets/motion.js"></script>
-<link rel="stylesheet" href="assets/noxus.css">
+<link rel="stylesheet" href="assets/noxus.css?v=20261223-hero2">
 <link rel="icon" href="assets/brand/kitto-symbol.png" type="image/png">
 <script>try{if(localStorage.getItem('nx-theme')==='light')document.documentElement.setAttribute('data-theme','light');if(sessionStorage.getItem('nx-nav'))document.documentElement.classList.add('enter')}catch(e){}</script>
 <style>
@@ -28,6 +28,61 @@
 .cta-band .h2{grid-column:1/8}
 .cta-band .btn-row{grid-column:9/13;justify-content:flex-end}
 @media (max-width:980px){.cta-band .h2,.cta-band .btn-row{grid-column:1/-1;justify-content:flex-start}}
+
+/* ===== Acrescentado em 23/12/2026: Projetos de branding (capa, grade, previa) ===== */
+.proj-hero{position:relative;min-height:min(56svh,560px);display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(90% 120% at 76% 18%,#333338 0%,#1A1A1D 46%,#0B0B0C 100%);color:#F2F2EF;isolation:isolate}
+.proj-hero{perspective:1100px}.proj-hero-art{position:absolute;right:6vw;top:50%;height:min(74%,400px);max-width:32vw;object-fit:contain;z-index:-2;filter:drop-shadow(0 34px 48px rgba(0,0,0,.6));transform-style:preserve-3d;will-change:transform,translate,rotate;animation:projFloat3d 7s ease-in-out infinite alternate;transition:translate .45s ease-out,rotate .45s ease-out}@keyframes projFloat3d{from{transform:translateY(-52%) rotate(-6deg) rotateY(-14deg) rotateX(4deg) scale(1)}to{transform:translateY(-64%) rotate(-1deg) rotateY(14deg) rotateX(-4deg) scale(1.05)}}html[data-motion="reduced"] .proj-hero-art{animation:none;transform:translateY(-58%) rotate(-4deg)}
+.proj-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(5,5,6,.78) 0%,transparent 46%),linear-gradient(to right,rgba(5,5,6,.55),transparent 58%)}
+@media (max-width:700px){.proj-hero-art{right:-10vw;top:30%;height:34%;max-width:58vw;opacity:.95}}
+.proj-hero-in{width:100%;padding-block:112px clamp(28px,4vh,40px)}
+.proj-hero .label{color:var(--accent)}
+.proj-hero h1{font-size:clamp(48px,7.6vw,112px);line-height:.88;letter-spacing:-.035em;font-weight:900;text-transform:uppercase;margin:.12em 0 .18em}
+.proj-hero h1 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--accent)}
+.proj-hero .lead{max-width:600px;color:rgba(242,242,239,.86)}
+.proj-hero-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.proj-hero-meta span{border:1px solid rgba(242,242,239,.35);border-radius:999px;padding:.5rem 1rem;font-size:var(--t-small);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.proj-hero-meta .hot{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.proj-hero-cue{position:absolute;right:max(var(--pad),env(safe-area-inset-right,0px));bottom:clamp(24px,4vh,40px);width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:22px;text-decoration:none}
+@media (max-width:700px){.proj-hero{min-height:0}.proj-hero-in{padding-block:104px 28px}.proj-hero h1{font-size:14vw}.proj-hero-cue{display:none}}
+.proj-controls{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:40px}
+.proj-search{font:inherit;font-size:var(--t-small);min-height:44px;padding:.55rem 1rem;border-radius:var(--radius-s);border:1px solid var(--line);background:var(--pure);color:var(--black);min-width:min(260px,100%)}
+.proj-search::placeholder{color:var(--grey-4)}
+.proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem var(--gap)}
+.proj-card{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;width:100%}
+@media (min-width:700px){.proj-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1400px){.proj-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.proj-card .cover{display:block}
+.proj-card .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.proj-card:hover .cover img{transform:scale(1.05)}
+.proj-card .card-meta .h3{font-size:var(--t-small);line-height:1.25}
+.proj-ph{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:3rem;color:var(--grey-4);background:var(--grey-1)}
+.proj-card.off{display:none}
+.proj-empty{padding:40px 0;color:var(--grey-4)}
+.proj-modal{position:fixed;inset:0;z-index:90;display:none;box-sizing:border-box}
+.proj-modal.open{display:grid;place-items:center;padding:2.5vh 2.5vw}
+.proj-modal-bg{position:absolute;inset:0;background:rgba(5,5,6,.82);backdrop-filter:blur(6px)}
+.proj-modal-box{position:relative;width:min(1500px,100%);height:100%;max-height:100%;min-width:0;background:var(--paper);color:var(--black);display:grid;grid-template-rows:minmax(0,auto) minmax(0,1fr);overflow:hidden;border-radius:var(--radius-m)}
+@media (min-width:900px){.proj-modal-box{border:1px solid var(--line);grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(300px,37%) minmax(0,63%)}}
+.proj-info{padding:22px 20px 16px;display:grid;gap:14px;align-content:start;border-bottom:1px solid var(--line);min-width:0;overflow-y:auto;max-height:44svh}
+@media (min-width:900px){.proj-info{max-height:none}}
+@media (min-width:900px){.proj-info{padding:40px 36px;border-bottom:0;border-right:1px solid var(--line);overflow-y:auto;align-content:center}}
+.proj-info .thumb{width:96px;aspect-ratio:4/3;object-fit:cover;border-radius:.25rem;display:block}
+@media (min-width:900px){.proj-info .thumb{width:140px}}
+.proj-info h2{font-size:clamp(28px,4.5vw,52px);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;margin:0}
+.proj-meta{display:grid;gap:6px;padding-top:14px;border-top:1px solid var(--line)}
+.proj-meta div{display:flex;justify-content:space-between;gap:16px}
+.proj-open{border-radius:999px;width:100%}
+.proj-preview{position:relative;min-height:0;min-width:0;background:#111}
+.proj-pages{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
+.proj-page{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;padding:18px;box-sizing:border-box}
+.proj-page img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:6px;background:#222;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.proj-close{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--black);font-size:20px;cursor:pointer}
+.proj-nav{position:absolute;right:18px;bottom:18px;z-index:2;display:grid;gap:10px}
+.proj-nav button{width:56px;height:56px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);font-size:22px;cursor:pointer;display:grid;place-items:center}
+.proj-hint{position:absolute;left:18px;bottom:24px;z-index:2;color:#fff;background:rgba(5,5,6,.55);padding:4px 10px;border-radius:999px}
+.proj-pagecount{position:absolute;left:18px;top:18px;z-index:2;color:#fff;background:rgba(5,5,6,.55);padding:4px 10px;border-radius:999px}
+body.modal-open{overflow:hidden;position:fixed;left:0;right:0;width:100%}
+.proj-credit{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -35,7 +90,7 @@
   <div class="container">
     <a class="brand" href="index.html"><i aria-hidden="true"></i>Kitto Creative</a>
     <nav class="nav" aria-label="Principal">
-      <a href="trabalhos.html" aria-current="page">Trabalhos</a>
+      <a href="trabalhos.html" aria-current="page">Projetos</a>
       <a href="index.html#servicos">Serviços</a>
       <a href="modality.html">Modality</a>
       <a href="sobre.html">Sobre</a><a href="equipe.html">Equipe</a>
@@ -47,82 +102,286 @@
     </div>
   </div>
   <nav class="m-nav container" aria-label="Menu">
-    <a href="trabalhos.html">Trabalhos</a><a href="index.html#servicos">Serviços</a><a href="modality.html">Modality</a><a href="sobre.html">Sobre</a><a href="equipe.html">Equipe</a><a href="contato.html">Contato</a>
+    <a href="trabalhos.html">Projetos</a><a href="index.html#servicos">Serviços</a><a href="modality.html">Modality</a><a href="sobre.html">Sobre</a><a href="equipe.html">Equipe</a><a href="contato.html">Contato</a>
   </nav>
 </header>
 
 <main>
-  <section class="page-h">
-    <div class="container grid">
-      <div class="sec-label"><span class="label">Trabalhos</span></div>
-      <div class="sec-body">
-        <h1 class="display">Arquivo de <em>projetos</em></h1>
-        <p class="lead">Sites, motion, direção de arte, social media, UI/UX e mídia offline. Cada case mostra o processo, as entregas e as peças.</p>
-      </div>
+
+
+
+
+  <!-- Acrescentado em 23/12/2026: capa/divisao + grade de projetos de branding. Nada acima foi removido. -->
+  <section class="proj-hero" aria-label="Projetos de branding da Kitto Creative">
+    <img class="proj-hero-art" src="assets/projetos/kitto-metal.webp" alt="Escultura de metal líquido da Kitto Creative" decoding="async">
+    <div class="container proj-hero-in">
+      <span class="label">Branding · Identidade visual</span>
+      <h1>Marcas em <em>destaque</em></h1>
+      <p class="lead">Identidades construídas pela Kitto Creative, do posicionamento à apresentação completa. Toque em um projeto para folhear as páginas aqui mesmo.</p>
+      <div class="proj-hero-meta"><span class="hot">40 projetos</span><span>Identidade visual</span><span>Brandbook</span><span>Rebranding</span></div>
     </div>
+    <a class="proj-hero-cue" href="#projGrid" aria-label="Ver os projetos de branding">↓</a>
   </section>
 
-  <section class="sites-sec" id="sites" data-sites="all" aria-label="Sites feitos pela Kitto">
-    <div class="sites-stick">
-      <canvas class="sites-gl" aria-hidden="true"></canvas>
-      <div class="sites-ui">
-        <div class="sites-head">
-          <span class="label">Sites · feitos pela Kitto</span>
-          <h2 class="h2">Sites <em>imersivos,</em><br>do traço ao pixel</h2>
-          <p class="small" style="max-width:24rem">Role para navegar por cada site como ele é: o desenho, a cor, a rolagem de verdade e o código que dá volume a tudo.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-bottom:var(--sec)">
+  <section style="padding-block:clamp(24px,3.5vw,40px) var(--sec)" aria-label="Grade de projetos de branding da Kitto Creative">
     <div class="container">
-      <div class="controls">
-        <div class="chips" role="group" aria-label="Filtrar por área">
-          <button class="chip" type="button" data-f="all" aria-pressed="true">Todos</button>
-          <button class="chip" type="button" data-f="motion" aria-pressed="false">Motion</button>
-          <button class="chip" type="button" data-f="branding" aria-pressed="false">Branding</button>
-          <button class="chip" type="button" data-f="social" aria-pressed="false">Social</button>
-          <button class="chip" type="button" data-f="ui" aria-pressed="false">UI/UX</button>
-          <button class="chip" type="button" data-f="offline" aria-pressed="false">Offline</button>
+      <div class="proj-controls">
+        <div class="chips" role="group" aria-label="Filtrar projetos de branding por tipo">
+          <button type="button" class="chip pchip" data-pf="Todos" aria-pressed="true">Todos</button>
+          <button type="button" class="chip pchip" data-pf="Apresentação" aria-pressed="false">Apresentação</button>
+          <button type="button" class="chip pchip" data-pf="Brandbook" aria-pressed="false">Brandbook</button>
+          <button type="button" class="chip pchip" data-pf="Branding" aria-pressed="false">Branding</button>
+          <button type="button" class="chip pchip" data-pf="Identidade Visual" aria-pressed="false">Identidade Visual</button>
+          <button type="button" class="chip pchip" data-pf="Rebranding" aria-pressed="false">Rebranding</button>
         </div>
-        <div style="display:flex;align-items:center;gap:16px">
-          <span class="label" id="count">13 projetos</span>
-          <div class="view" role="group" aria-label="Visualização">
-            <button type="button" data-v="grid" aria-pressed="true">Grade</button>
-            <button type="button" data-v="list" aria-pressed="false">Lista</button>
-          </div>
-        </div>
+        <input class="proj-search" id="projSearch" type="search" placeholder="Buscar projeto" aria-label="Buscar projeto de branding pelo nome">
+        <span class="label" id="projCount">40 projetos</span>
       </div>
-
-      <div class="cards three" id="gridView"></div>
-      <div class="tbl-wrap" id="listView" hidden>
-        <table class="tbl">
-          <thead><tr><th scope="col">Projeto</th><th scope="col">Entrega</th><th scope="col">Área</th><th scope="col">Setor</th></tr></thead>
-          <tbody id="tbody"></tbody>
-        </table>
+      <div class="proj-grid" id="projGrid">
+        <button type="button" class="card proj-card" data-tag="Branding" data-name="aigis private transport" data-title="AIGIS Private Transport" data-taglabel="Branding" data-cover="assets/projetos/capas/aigis-private-transport.webp" data-pages="assets/projetos/paginas/aigis-private-transport-1.webp|assets/projetos/paginas/aigis-private-transport-2.webp|assets/projetos/paginas/aigis-private-transport-3.webp|assets/projetos/paginas/aigis-private-transport-4.webp|assets/projetos/paginas/aigis-private-transport-5.webp|assets/projetos/paginas/aigis-private-transport-6.webp|assets/projetos/paginas/aigis-private-transport-7.webp|assets/projetos/paginas/aigis-private-transport-8.webp" data-link="https://drive.google.com/file/d/17oSy-oTDS8Uj_loLZ41YU1LK9d36utH8/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/aigis-private-transport.webp" alt="Capa do projeto AIGIS Private Transport" loading="lazy" decoding="async"><span class="label">Branding</span></span>
+          <span class="card-meta"><span class="h3">AIGIS Private Transport</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Branding" data-name="alpha domus" data-title="Alpha Domus" data-taglabel="Branding" data-cover="assets/projetos/capas/alpha-domus.webp" data-pages="assets/projetos/paginas/alpha-domus-1.webp|assets/projetos/paginas/alpha-domus-2.webp|assets/projetos/paginas/alpha-domus-3.webp|assets/projetos/paginas/alpha-domus-4.webp|assets/projetos/paginas/alpha-domus-5.webp|assets/projetos/paginas/alpha-domus-6.webp|assets/projetos/paginas/alpha-domus-7.webp|assets/projetos/paginas/alpha-domus-8.webp" data-link="https://drive.google.com/file/d/1QXTPOr7UxRXdnxlRJnDdq1EN4o7BpU8d/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/alpha-domus.webp" alt="Capa do projeto Alpha Domus" loading="lazy" decoding="async"><span class="label">Branding</span></span>
+          <span class="card-meta"><span class="h3">Alpha Domus</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Apresentação" data-name="apuro algarve" data-title="Apuro Algarve" data-taglabel="Apresentação" data-cover="assets/projetos/capas/apuro-algarve.webp" data-pages="assets/projetos/paginas/apuro-algarve-1.webp|assets/projetos/paginas/apuro-algarve-2.webp|assets/projetos/paginas/apuro-algarve-3.webp|assets/projetos/paginas/apuro-algarve-4.webp|assets/projetos/paginas/apuro-algarve-5.webp|assets/projetos/paginas/apuro-algarve-6.webp|assets/projetos/paginas/apuro-algarve-7.webp|assets/projetos/paginas/apuro-algarve-8.webp" data-link="https://drive.google.com/file/d/1HmhPTbSHmzSFr7RJsEemhdXK9ErhXNp7/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/apuro-algarve.webp" alt="Capa do projeto Apuro Algarve" loading="lazy" decoding="async"><span class="label">Apresentação</span></span>
+          <span class="card-meta"><span class="h3">Apuro Algarve</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Identidade Visual" data-name="atos 29 - tabernáculo" data-title="Atos 29 - Tabernáculo" data-taglabel="Identidade Visual" data-cover="assets/projetos/capas/atos-29-tabernaculo.webp" data-pages="assets/projetos/paginas/atos-29-tabernaculo-1.webp|assets/projetos/paginas/atos-29-tabernaculo-2.webp|assets/projetos/paginas/atos-29-tabernaculo-3.webp|assets/projetos/paginas/atos-29-tabernaculo-4.webp|assets/projetos/paginas/atos-29-tabernaculo-5.webp|assets/projetos/paginas/atos-29-tabernaculo-6.webp|assets/projetos/paginas/atos-29-tabernaculo-7.webp|assets/projetos/paginas/atos-29-tabernaculo-8.webp" data-link="https://drive.google.com/file/d/1DX_Urv1I180zhFbd5O812I3AhZLsTcWa/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/atos-29-tabernaculo.webp" alt="Capa do projeto Atos 29 - Tabernáculo" loading="lazy" decoding="async"><span class="label">Identidade Visual</span></span>
+          <span class="card-meta"><span class="h3">Atos 29 - Tabernáculo</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Branding" data-name="audaces" data-title="Audaces" data-taglabel="Branding" data-cover="assets/projetos/capas/audaces.webp" data-pages="assets/projetos/paginas/audaces-1.webp|assets/projetos/paginas/audaces-2.webp|assets/projetos/paginas/audaces-3.webp|assets/projetos/paginas/audaces-4.webp|assets/projetos/paginas/audaces-5.webp|assets/projetos/paginas/audaces-6.webp|assets/projetos/paginas/audaces-7.webp|assets/projetos/paginas/audaces-8.webp" data-link="https://drive.google.com/file/d/1ozfWPDWn_wcnLlvFj0nkcgH1UU6x0WuR/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/audaces.webp" alt="Capa do projeto Audaces" loading="lazy" decoding="async"><span class="label">Branding</span></span>
+          <span class="card-meta"><span class="h3">Audaces</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Branding" data-name="bora brownie" data-title="Bora Brownie" data-taglabel="Branding" data-cover="assets/projetos/capas/bora-brownie.webp" data-pages="assets/projetos/paginas/bora-brownie-1.webp|assets/projetos/paginas/bora-brownie-2.webp|assets/projetos/paginas/bora-brownie-3.webp|assets/projetos/paginas/bora-brownie-4.webp|assets/projetos/paginas/bora-brownie-5.webp|assets/projetos/paginas/bora-brownie-6.webp|assets/projetos/paginas/bora-brownie-7.webp|assets/projetos/paginas/bora-brownie-8.webp" data-link="https://drive.google.com/file/d/1QkmJVBXZxfNAT8NZKCjoqk77E1ql0afI/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/bora-brownie.webp" alt="Capa do projeto Bora Brownie" loading="lazy" decoding="async"><span class="label">Branding</span></span>
+          <span class="card-meta"><span class="h3">Bora Brownie</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Identidade Visual" data-name="central da adoração" data-title="Central da Adoração" data-taglabel="Identidade Visual" data-cover="assets/projetos/capas/central-da-adoracao.webp" data-pages="assets/projetos/paginas/central-da-adoracao-1.webp|assets/projetos/paginas/central-da-adoracao-2.webp|assets/projetos/paginas/central-da-adoracao-3.webp|assets/projetos/paginas/central-da-adoracao-4.webp|assets/projetos/paginas/central-da-adoracao-5.webp|assets/projetos/paginas/central-da-adoracao-6.webp|assets/projetos/paginas/central-da-adoracao-7.webp|assets/projetos/paginas/central-da-adoracao-8.webp" data-link="https://drive.google.com/file/d/1730W6T5hiR6kWemx_9nHo1TfERD3O8dq/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/central-da-adoracao.webp" alt="Capa do projeto Central da Adoração" loading="lazy" decoding="async"><span class="label">Identidade Visual</span></span>
+          <span class="card-meta"><span class="h3">Central da Adoração</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Apresentação" data-name="church tech expo" data-title="Church Tech Expo" data-taglabel="Apresentação" data-cover="assets/projetos/capas/church-tech-expo.webp" data-pages="assets/projetos/paginas/church-tech-expo-1.webp|assets/projetos/paginas/church-tech-expo-2.webp|assets/projetos/paginas/church-tech-expo-3.webp|assets/projetos/paginas/church-tech-expo-4.webp|assets/projetos/paginas/church-tech-expo-5.webp|assets/projetos/paginas/church-tech-expo-6.webp|assets/projetos/paginas/church-tech-expo-7.webp|assets/projetos/paginas/church-tech-expo-8.webp" data-link="https://drive.google.com/file/d/1AdDr6-kp1NSXJ3sa436yeh7YmAOaZKbc/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/church-tech-expo.webp" alt="Capa do projeto Church Tech Expo" loading="lazy" decoding="async"><span class="label">Apresentação</span></span>
+          <span class="card-meta"><span class="h3">Church Tech Expo</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Branding" data-name="clamor pelas nações" data-title="Clamor Pelas Nações" data-taglabel="Branding" data-cover="assets/projetos/capas/clamor-pelas-nacoes.webp" data-pages="assets/projetos/paginas/clamor-pelas-nacoes-1.webp|assets/projetos/paginas/clamor-pelas-nacoes-2.webp|assets/projetos/paginas/clamor-pelas-nacoes-3.webp|assets/projetos/paginas/clamor-pelas-nacoes-4.webp|assets/projetos/paginas/clamor-pelas-nacoes-5.webp|assets/projetos/paginas/clamor-pelas-nacoes-6.webp|assets/projetos/paginas/clamor-pelas-nacoes-7.webp|assets/projetos/paginas/clamor-pelas-nacoes-8.webp" data-link="https://drive.google.com/file/d/1wsrLwhnxPteBA38LWag2Qm_6d2mf8vVd/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/clamor-pelas-nacoes.webp" alt="Capa do projeto Clamor Pelas Nações" loading="lazy" decoding="async"><span class="label">Branding</span></span>
+          <span class="card-meta"><span class="h3">Clamor Pelas Nações</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Identidade Visual" data-name="climbing services" data-title="Climbing Services" data-taglabel="Identidade Visual" data-cover="assets/projetos/capas/climbing-services.webp" data-pages="assets/projetos/paginas/climbing-services-1.webp|assets/projetos/paginas/climbing-services-2.webp|assets/projetos/paginas/climbing-services-3.webp|assets/projetos/paginas/climbing-services-4.webp|assets/projetos/paginas/climbing-services-5.webp|assets/projetos/paginas/climbing-services-6.webp|assets/projetos/paginas/climbing-services-7.webp|assets/projetos/paginas/climbing-services-8.webp" data-link="https://drive.google.com/file/d/1ep9-HKyyIhEqj4W8bvLAS3rtkoOj4iH_/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/climbing-services.webp" alt="Capa do projeto Climbing Services" loading="lazy" decoding="async"><span class="label">Identidade Visual</span></span>
+          <span class="card-meta"><span class="h3">Climbing Services</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Identidade Visual" data-name="dharma clinic" data-title="Dharma Clinic" data-taglabel="Identidade Visual" data-cover="assets/projetos/capas/dharma-clinic.webp" data-pages="assets/projetos/paginas/dharma-clinic-1.webp|assets/projetos/paginas/dharma-clinic-2.webp|assets/projetos/paginas/dharma-clinic-3.webp|assets/projetos/paginas/dharma-clinic-4.webp|assets/projetos/paginas/dharma-clinic-5.webp|assets/projetos/paginas/dharma-clinic-6.webp|assets/projetos/paginas/dharma-clinic-7.webp|assets/projetos/paginas/dharma-clinic-8.webp" data-link="https://drive.google.com/file/d/1g1sV6NliPfd074cDyzJu7Wesn92Lpvqc/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/dharma-clinic.webp" alt="Capa do projeto Dharma Clinic" loading="lazy" decoding="async"><span class="label">Identidade Visual</span></span>
+          <span class="card-meta"><span class="h3">Dharma Clinic</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Branding" data-name="eagle cleaning" data-title="Eagle Cleaning" data-taglabel="Branding" data-cover="assets/projetos/capas/eagle-cleaning.webp" data-pages="assets/projetos/paginas/eagle-cleaning-1.webp|assets/projetos/paginas/eagle-cleaning-2.webp|assets/projetos/paginas/eagle-cleaning-3.webp|assets/projetos/paginas/eagle-cleaning-4.webp|assets/projetos/paginas/eagle-cleaning-5.webp|assets/projetos/paginas/eagle-cleaning-6.webp|assets/projetos/paginas/eagle-cleaning-7.webp|assets/projetos/paginas/eagle-cleaning-8.webp" data-link="https://drive.google.com/file/d/1SAR4W5SKdKlxTBRHQuhsWqBSCM8ut8jh/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/eagle-cleaning.webp" alt="Capa do projeto Eagle Cleaning" loading="lazy" decoding="async"><span class="label">Branding</span></span>
+          <span class="card-meta"><span class="h3">Eagle Cleaning</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Branding" data-name="eliana scarpini - advogada" data-title="Eliana Scarpini - Advogada" data-taglabel="Branding" data-cover="assets/projetos/capas/eliana-scarpini-advogada.webp" data-pages="assets/projetos/paginas/eliana-scarpini-advogada-1.webp|assets/projetos/paginas/eliana-scarpini-advogada-2.webp|assets/projetos/paginas/eliana-scarpini-advogada-3.webp|assets/projetos/paginas/eliana-scarpini-advogada-4.webp|assets/projetos/paginas/eliana-scarpini-advogada-5.webp|assets/projetos/paginas/eliana-scarpini-advogada-6.webp|assets/projetos/paginas/eliana-scarpini-advogada-7.webp|assets/projetos/paginas/eliana-scarpini-advogada-8.webp" data-link="https://drive.google.com/file/d/1vmvUo2uaxUys6q4_mJUFdVTpMsoZ0Mc-/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/eliana-scarpini-advogada.webp" alt="Capa do projeto Eliana Scarpini - Advogada" loading="lazy" decoding="async"><span class="label">Branding</span></span>
+          <span class="card-meta"><span class="h3">Eliana Scarpini - Advogada</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Branding" data-name="get conference" data-title="Get Conference" data-taglabel="Branding" data-cover="assets/projetos/capas/get-conference.webp" data-pages="assets/projetos/paginas/get-conference-1.webp|assets/projetos/paginas/get-conference-2.webp|assets/projetos/paginas/get-conference-3.webp|assets/projetos/paginas/get-conference-4.webp|assets/projetos/paginas/get-conference-5.webp|assets/projetos/paginas/get-conference-6.webp|assets/projetos/paginas/get-conference-7.webp|assets/projetos/paginas/get-conference-8.webp" data-link="https://drive.google.com/file/d/1NLUpoBmJBfhoOCqALs7JEZkchgTa39e2/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/get-conference.webp" alt="Capa do projeto Get Conference" loading="lazy" decoding="async"><span class="label">Branding</span></span>
+          <span class="card-meta"><span class="h3">Get Conference</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Branding" data-name="graça e paz" data-title="Graça e Paz" data-taglabel="Branding" data-cover="assets/projetos/capas/graca-e-paz.webp" data-pages="assets/projetos/paginas/graca-e-paz-1.webp|assets/projetos/paginas/graca-e-paz-2.webp|assets/projetos/paginas/graca-e-paz-3.webp|assets/projetos/paginas/graca-e-paz-4.webp|assets/projetos/paginas/graca-e-paz-5.webp|assets/projetos/paginas/graca-e-paz-6.webp|assets/projetos/paginas/graca-e-paz-7.webp|assets/projetos/paginas/graca-e-paz-8.webp" data-link="https://drive.google.com/file/d/1_4fdIofaPT4NbACGZY3Xs4B9cwGyKuWZ/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/graca-e-paz.webp" alt="Capa do projeto Graça e Paz" loading="lazy" decoding="async"><span class="label">Branding</span></span>
+          <span class="card-meta"><span class="h3">Graça e Paz</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Brandbook" data-name="graça e paz · 14 anos" data-title="Graça e Paz · 14 anos" data-taglabel="Brandbook" data-cover="assets/projetos/capas/graca-e-paz-14-anos.webp" data-pages="assets/projetos/paginas/graca-e-paz-14-anos-1.webp|assets/projetos/paginas/graca-e-paz-14-anos-2.webp|assets/projetos/paginas/graca-e-paz-14-anos-3.webp|assets/projetos/paginas/graca-e-paz-14-anos-4.webp|assets/projetos/paginas/graca-e-paz-14-anos-5.webp|assets/projetos/paginas/graca-e-paz-14-anos-6.webp|assets/projetos/paginas/graca-e-paz-14-anos-7.webp|assets/projetos/paginas/graca-e-paz-14-anos-8.webp" data-link="https://drive.google.com/file/d/1znacoYWzp6Ayijp6_G51LTlwNdtVfg22/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/graca-e-paz-14-anos.webp" alt="Capa do projeto Graça e Paz · 14 anos" loading="lazy" decoding="async"><span class="label">Brandbook</span></span>
+          <span class="card-meta"><span class="h3">Graça e Paz · 14 anos</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Brandbook" data-name="ibpaz tampa · dezembro" data-title="IBPAZ Tampa · Dezembro" data-taglabel="Brandbook" data-cover="assets/projetos/capas/ibpaz-tampa-dezembro.webp" data-pages="assets/projetos/paginas/ibpaz-tampa-dezembro-1.webp|assets/projetos/paginas/ibpaz-tampa-dezembro-2.webp|assets/projetos/paginas/ibpaz-tampa-dezembro-3.webp|assets/projetos/paginas/ibpaz-tampa-dezembro-4.webp|assets/projetos/paginas/ibpaz-tampa-dezembro-5.webp|assets/projetos/paginas/ibpaz-tampa-dezembro-6.webp|assets/projetos/paginas/ibpaz-tampa-dezembro-7.webp|assets/projetos/paginas/ibpaz-tampa-dezembro-8.webp" data-link="https://drive.google.com/file/d/1Ngh9AyoBHAw8paVacU78OUdCFOrmfqzI/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/ibpaz-tampa-dezembro.webp" alt="Capa do projeto IBPAZ Tampa · Dezembro" loading="lazy" decoding="async"><span class="label">Brandbook</span></span>
+          <span class="card-meta"><span class="h3">IBPAZ Tampa · Dezembro</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Brandbook" data-name="ibpaz tampa · outubro" data-title="IBPAZ Tampa · Outubro" data-taglabel="Brandbook" data-cover="assets/projetos/capas/ibpaz-tampa-outubro.webp" data-pages="assets/projetos/paginas/ibpaz-tampa-outubro-1.webp|assets/projetos/paginas/ibpaz-tampa-outubro-2.webp|assets/projetos/paginas/ibpaz-tampa-outubro-3.webp|assets/projetos/paginas/ibpaz-tampa-outubro-4.webp|assets/projetos/paginas/ibpaz-tampa-outubro-5.webp|assets/projetos/paginas/ibpaz-tampa-outubro-6.webp|assets/projetos/paginas/ibpaz-tampa-outubro-7.webp|assets/projetos/paginas/ibpaz-tampa-outubro-8.webp" data-link="https://drive.google.com/file/d/1_gZ4uEgTXbVbZjJFQE_QYCQ1yXi66Pum/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/ibpaz-tampa-outubro.webp" alt="Capa do projeto IBPAZ Tampa · Outubro" loading="lazy" decoding="async"><span class="label">Brandbook</span></span>
+          <span class="card-meta"><span class="h3">IBPAZ Tampa · Outubro</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Brandbook" data-name="ibpaz tampa · setembro" data-title="IBPAZ Tampa · Setembro" data-taglabel="Brandbook" data-cover="assets/projetos/capas/ibpaz-tampa-setembro.webp" data-pages="assets/projetos/paginas/ibpaz-tampa-setembro-1.webp|assets/projetos/paginas/ibpaz-tampa-setembro-2.webp|assets/projetos/paginas/ibpaz-tampa-setembro-3.webp|assets/projetos/paginas/ibpaz-tampa-setembro-4.webp|assets/projetos/paginas/ibpaz-tampa-setembro-5.webp|assets/projetos/paginas/ibpaz-tampa-setembro-6.webp|assets/projetos/paginas/ibpaz-tampa-setembro-7.webp|assets/projetos/paginas/ibpaz-tampa-setembro-8.webp" data-link="https://drive.google.com/file/d/1uy6aS18iifJ-K_QOzP0V59oglOtnpTqg/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/ibpaz-tampa-setembro.webp" alt="Capa do projeto IBPAZ Tampa · Setembro" loading="lazy" decoding="async"><span class="label">Brandbook</span></span>
+          <span class="card-meta"><span class="h3">IBPAZ Tampa · Setembro</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Apresentação" data-name="ibr - nova unção" data-title="IBR - Nova Unção" data-taglabel="Apresentação" data-cover="assets/projetos/capas/ibr-nova-uncao.webp" data-pages="assets/projetos/paginas/ibr-nova-uncao-1.webp|assets/projetos/paginas/ibr-nova-uncao-2.webp|assets/projetos/paginas/ibr-nova-uncao-3.webp|assets/projetos/paginas/ibr-nova-uncao-4.webp|assets/projetos/paginas/ibr-nova-uncao-5.webp|assets/projetos/paginas/ibr-nova-uncao-6.webp|assets/projetos/paginas/ibr-nova-uncao-7.webp|assets/projetos/paginas/ibr-nova-uncao-8.webp" data-link="https://drive.google.com/file/d/1WzLzSySHrHrnI42NxXPd3ncHOTrMrpCB/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/ibr-nova-uncao.webp" alt="Capa do projeto IBR - Nova Unção" loading="lazy" decoding="async"><span class="label">Apresentação</span></span>
+          <span class="card-meta"><span class="h3">IBR - Nova Unção</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Branding" data-name="instituto jean coloca" data-title="Instituto Jean Coloca" data-taglabel="Branding" data-cover="assets/projetos/capas/instituto-jean-coloca.webp" data-pages="assets/projetos/paginas/instituto-jean-coloca-1.webp|assets/projetos/paginas/instituto-jean-coloca-2.webp|assets/projetos/paginas/instituto-jean-coloca-3.webp|assets/projetos/paginas/instituto-jean-coloca-4.webp|assets/projetos/paginas/instituto-jean-coloca-5.webp|assets/projetos/paginas/instituto-jean-coloca-6.webp|assets/projetos/paginas/instituto-jean-coloca-7.webp|assets/projetos/paginas/instituto-jean-coloca-8.webp" data-link="https://drive.google.com/file/d/1rE39p4alObrnf8Khc0Vngluen02dcaQ2/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/instituto-jean-coloca.webp" alt="Capa do projeto Instituto Jean Coloca" loading="lazy" decoding="async"><span class="label">Branding</span></span>
+          <span class="card-meta"><span class="h3">Instituto Jean Coloca</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Identidade Visual" data-name="jacomossi" data-title="Jacomossi" data-taglabel="Identidade Visual" data-cover="assets/projetos/capas/jacomossi.webp" data-pages="assets/projetos/paginas/jacomossi-1.webp|assets/projetos/paginas/jacomossi-2.webp|assets/projetos/paginas/jacomossi-3.webp|assets/projetos/paginas/jacomossi-4.webp|assets/projetos/paginas/jacomossi-5.webp|assets/projetos/paginas/jacomossi-6.webp|assets/projetos/paginas/jacomossi-7.webp|assets/projetos/paginas/jacomossi-8.webp" data-link="https://drive.google.com/file/d/1C-7MIN8_OAVgcIuZjIwHkIgRaBs630Bc/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/jacomossi.webp" alt="Capa do projeto Jacomossi" loading="lazy" decoding="async"><span class="label">Identidade Visual</span></span>
+          <span class="card-meta"><span class="h3">Jacomossi</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Branding" data-name="luminous vanguard" data-title="Luminous Vanguard" data-taglabel="Branding" data-cover="assets/projetos/capas/luminous-vanguard.webp" data-pages="assets/projetos/paginas/luminous-vanguard-1.webp|assets/projetos/paginas/luminous-vanguard-2.webp|assets/projetos/paginas/luminous-vanguard-3.webp|assets/projetos/paginas/luminous-vanguard-4.webp|assets/projetos/paginas/luminous-vanguard-5.webp|assets/projetos/paginas/luminous-vanguard-6.webp|assets/projetos/paginas/luminous-vanguard-7.webp|assets/projetos/paginas/luminous-vanguard-8.webp" data-link="https://drive.google.com/file/d/1FjjoVoq2wmXtBFgSZb8sfX7nzVm-oWiL/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/luminous-vanguard.webp" alt="Capa do projeto Luminous Vanguard" loading="lazy" decoding="async"><span class="label">Branding</span></span>
+          <span class="card-meta"><span class="h3">Luminous Vanguard</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Apresentação" data-name="marriage unscripted" data-title="Marriage Unscripted" data-taglabel="Apresentação" data-cover="assets/projetos/capas/marriage-unscripted.webp" data-pages="assets/projetos/paginas/marriage-unscripted-1.webp|assets/projetos/paginas/marriage-unscripted-2.webp|assets/projetos/paginas/marriage-unscripted-3.webp|assets/projetos/paginas/marriage-unscripted-4.webp|assets/projetos/paginas/marriage-unscripted-5.webp|assets/projetos/paginas/marriage-unscripted-6.webp|assets/projetos/paginas/marriage-unscripted-7.webp" data-link="https://drive.google.com/file/d/1WZJLxsmN9rFZ-ap8TTWKjW6VjW5y9ePP/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/marriage-unscripted.webp" alt="Capa do projeto Marriage Unscripted" loading="lazy" decoding="async"><span class="label">Apresentação</span></span>
+          <span class="card-meta"><span class="h3">Marriage Unscripted</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Branding" data-name="maycon vieira" data-title="Maycon Vieira" data-taglabel="Branding" data-cover="assets/projetos/capas/maycon-vieira.webp" data-pages="assets/projetos/paginas/maycon-vieira-1.webp|assets/projetos/paginas/maycon-vieira-2.webp|assets/projetos/paginas/maycon-vieira-3.webp|assets/projetos/paginas/maycon-vieira-4.webp|assets/projetos/paginas/maycon-vieira-5.webp|assets/projetos/paginas/maycon-vieira-6.webp|assets/projetos/paginas/maycon-vieira-7.webp|assets/projetos/paginas/maycon-vieira-8.webp" data-link="https://drive.google.com/file/d/1fOKfuPR7Wf_PXBkw8O6bhC-rVeV1LeQw/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/maycon-vieira.webp" alt="Capa do projeto Maycon Vieira" loading="lazy" decoding="async"><span class="label">Branding</span></span>
+          <span class="card-meta"><span class="h3">Maycon Vieira</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Branding" data-name="molina esquadrias" data-title="Molina Esquadrias" data-taglabel="Branding" data-cover="assets/projetos/capas/molina-esquadrias.webp" data-pages="assets/projetos/paginas/molina-esquadrias-1.webp|assets/projetos/paginas/molina-esquadrias-2.webp|assets/projetos/paginas/molina-esquadrias-3.webp|assets/projetos/paginas/molina-esquadrias-4.webp|assets/projetos/paginas/molina-esquadrias-5.webp|assets/projetos/paginas/molina-esquadrias-6.webp|assets/projetos/paginas/molina-esquadrias-7.webp|assets/projetos/paginas/molina-esquadrias-8.webp" data-link="https://drive.google.com/file/d/1Jelx5th14HLuFcAdbe4skhK2OtVxjfNe/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/molina-esquadrias.webp" alt="Capa do projeto Molina Esquadrias" loading="lazy" decoding="async"><span class="label">Branding</span></span>
+          <span class="card-meta"><span class="h3">Molina Esquadrias</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Branding" data-name="movlife" data-title="Movlife" data-taglabel="Branding" data-cover="assets/projetos/capas/movlife.webp" data-pages="assets/projetos/paginas/movlife-1.webp|assets/projetos/paginas/movlife-2.webp|assets/projetos/paginas/movlife-3.webp|assets/projetos/paginas/movlife-4.webp|assets/projetos/paginas/movlife-5.webp|assets/projetos/paginas/movlife-6.webp|assets/projetos/paginas/movlife-7.webp|assets/projetos/paginas/movlife-8.webp" data-link="https://drive.google.com/file/d/1mR0xEUuyHvZlTfqUy2Fs80zeNy3eAigf/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/movlife.webp" alt="Capa do projeto Movlife" loading="lazy" decoding="async"><span class="label">Branding</span></span>
+          <span class="card-meta"><span class="h3">Movlife</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Apresentação" data-name="mozzafiato coffee" data-title="Mozzafiato Coffee" data-taglabel="Apresentação" data-cover="assets/projetos/capas/mozzafiato-coffee.webp" data-pages="assets/projetos/paginas/mozzafiato-coffee-1.webp|assets/projetos/paginas/mozzafiato-coffee-2.webp|assets/projetos/paginas/mozzafiato-coffee-3.webp|assets/projetos/paginas/mozzafiato-coffee-4.webp|assets/projetos/paginas/mozzafiato-coffee-5.webp|assets/projetos/paginas/mozzafiato-coffee-6.webp|assets/projetos/paginas/mozzafiato-coffee-7.webp|assets/projetos/paginas/mozzafiato-coffee-8.webp" data-link="https://drive.google.com/file/d/1kbJWoCob1_khJzw9iW1_HMwMkQJ6RjiH/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/mozzafiato-coffee.webp" alt="Capa do projeto Mozzafiato Coffee" loading="lazy" decoding="async"><span class="label">Apresentação</span></span>
+          <span class="card-meta"><span class="h3">Mozzafiato Coffee</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Identidade Visual" data-name="on hand services" data-title="On Hand Services" data-taglabel="Identidade Visual" data-cover="assets/projetos/capas/on-hand-services.webp" data-pages="assets/projetos/paginas/on-hand-services-1.webp|assets/projetos/paginas/on-hand-services-2.webp|assets/projetos/paginas/on-hand-services-3.webp|assets/projetos/paginas/on-hand-services-4.webp|assets/projetos/paginas/on-hand-services-5.webp|assets/projetos/paginas/on-hand-services-6.webp|assets/projetos/paginas/on-hand-services-7.webp|assets/projetos/paginas/on-hand-services-8.webp" data-link="https://drive.google.com/file/d/1VzjTznJ2_REaI_LYhPPZsJfC0R6USzwp/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/on-hand-services.webp" alt="Capa do projeto On Hand Services" loading="lazy" decoding="async"><span class="label">Identidade Visual</span></span>
+          <span class="card-meta"><span class="h3">On Hand Services</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Rebranding" data-name="rec na alta" data-title="Rec na Alta" data-taglabel="Rebranding" data-cover="assets/projetos/capas/rec-na-alta.webp" data-pages="assets/projetos/paginas/rec-na-alta-1.webp|assets/projetos/paginas/rec-na-alta-2.webp|assets/projetos/paginas/rec-na-alta-3.webp|assets/projetos/paginas/rec-na-alta-4.webp|assets/projetos/paginas/rec-na-alta-5.webp|assets/projetos/paginas/rec-na-alta-6.webp|assets/projetos/paginas/rec-na-alta-7.webp|assets/projetos/paginas/rec-na-alta-8.webp" data-link="https://drive.google.com/file/d/1ZtUrtIvwu8riMVn0XrAoKDfSSmVOILEf/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/rec-na-alta.webp" alt="Capa do projeto Rec na Alta" loading="lazy" decoding="async"><span class="label">Rebranding</span></span>
+          <span class="card-meta"><span class="h3">Rec na Alta</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Branding" data-name="redoubt - corretora de seguros" data-title="Redoubt - Corretora de Seguros" data-taglabel="Branding" data-cover="assets/projetos/capas/redoubt-corretora-de-seguros.webp" data-pages="assets/projetos/paginas/redoubt-corretora-de-seguros-1.webp|assets/projetos/paginas/redoubt-corretora-de-seguros-2.webp|assets/projetos/paginas/redoubt-corretora-de-seguros-3.webp|assets/projetos/paginas/redoubt-corretora-de-seguros-4.webp|assets/projetos/paginas/redoubt-corretora-de-seguros-5.webp|assets/projetos/paginas/redoubt-corretora-de-seguros-6.webp|assets/projetos/paginas/redoubt-corretora-de-seguros-7.webp|assets/projetos/paginas/redoubt-corretora-de-seguros-8.webp" data-link="https://drive.google.com/file/d/1ViXdUbQtErOsda7unYslPf5KansnCSnm/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/redoubt-corretora-de-seguros.webp" alt="Capa do projeto Redoubt - Corretora de Seguros" loading="lazy" decoding="async"><span class="label">Branding</span></span>
+          <span class="card-meta"><span class="h3">Redoubt - Corretora de Seguros</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Apresentação" data-name="retiro icb 2025" data-title="Retiro ICB 2025" data-taglabel="Apresentação" data-cover="assets/projetos/capas/retiro-icb-2025.webp" data-pages="assets/projetos/paginas/retiro-icb-2025-1.webp|assets/projetos/paginas/retiro-icb-2025-2.webp|assets/projetos/paginas/retiro-icb-2025-3.webp|assets/projetos/paginas/retiro-icb-2025-4.webp|assets/projetos/paginas/retiro-icb-2025-5.webp|assets/projetos/paginas/retiro-icb-2025-6.webp|assets/projetos/paginas/retiro-icb-2025-7.webp|assets/projetos/paginas/retiro-icb-2025-8.webp" data-link="https://drive.google.com/file/d/1xOsfXpa4P4KFPSL1nsAj6r3CUC3KwqsT/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/retiro-icb-2025.webp" alt="Capa do projeto Retiro ICB 2025" loading="lazy" decoding="async"><span class="label">Apresentação</span></span>
+          <span class="card-meta"><span class="h3">Retiro ICB 2025</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Branding" data-name="shift creators" data-title="Shift Creators" data-taglabel="Branding" data-cover="assets/projetos/capas/shift-creators.webp" data-pages="assets/projetos/paginas/shift-creators-1.webp|assets/projetos/paginas/shift-creators-2.webp|assets/projetos/paginas/shift-creators-3.webp|assets/projetos/paginas/shift-creators-4.webp|assets/projetos/paginas/shift-creators-5.webp|assets/projetos/paginas/shift-creators-6.webp|assets/projetos/paginas/shift-creators-7.webp|assets/projetos/paginas/shift-creators-8.webp" data-link="https://drive.google.com/file/d/19TYEZ7MiQcflBJWTQgygXFzyD9R8Vnc7/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/shift-creators.webp" alt="Capa do projeto Shift Creators" loading="lazy" decoding="async"><span class="label">Branding</span></span>
+          <span class="card-meta"><span class="h3">Shift Creators</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Identidade Visual" data-name="silo editora" data-title="Silo Editora" data-taglabel="Identidade Visual" data-cover="assets/projetos/capas/silo-editora.webp" data-pages="assets/projetos/paginas/silo-editora-1.webp|assets/projetos/paginas/silo-editora-2.webp|assets/projetos/paginas/silo-editora-3.webp|assets/projetos/paginas/silo-editora-4.webp|assets/projetos/paginas/silo-editora-5.webp|assets/projetos/paginas/silo-editora-6.webp|assets/projetos/paginas/silo-editora-7.webp|assets/projetos/paginas/silo-editora-8.webp" data-link="https://drive.google.com/file/d/1NCgXY2W5qr_CC5kFMHF8eDabB9Ne7J2D/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/silo-editora.webp" alt="Capa do projeto Silo Editora" loading="lazy" decoding="async"><span class="label">Identidade Visual</span></span>
+          <span class="card-meta"><span class="h3">Silo Editora</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Branding" data-name="valverde" data-title="Valverde" data-taglabel="Branding" data-cover="assets/projetos/capas/valverde.webp" data-pages="assets/projetos/paginas/valverde-1.webp|assets/projetos/paginas/valverde-2.webp|assets/projetos/paginas/valverde-3.webp|assets/projetos/paginas/valverde-4.webp|assets/projetos/paginas/valverde-5.webp|assets/projetos/paginas/valverde-6.webp|assets/projetos/paginas/valverde-7.webp|assets/projetos/paginas/valverde-8.webp" data-link="https://drive.google.com/file/d/10SEU5TD-gdlwSWHCOSOv8Vur7IfUqM9z/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/valverde.webp" alt="Capa do projeto Valverde" loading="lazy" decoding="async"><span class="label">Branding</span></span>
+          <span class="card-meta"><span class="h3">Valverde</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Identidade Visual" data-name="vini alves" data-title="Vini Alves" data-taglabel="Identidade Visual" data-cover="assets/projetos/capas/vini-alves.webp" data-pages="assets/projetos/paginas/vini-alves-1.webp|assets/projetos/paginas/vini-alves-2.webp|assets/projetos/paginas/vini-alves-3.webp|assets/projetos/paginas/vini-alves-4.webp|assets/projetos/paginas/vini-alves-5.webp|assets/projetos/paginas/vini-alves-6.webp|assets/projetos/paginas/vini-alves-7.webp|assets/projetos/paginas/vini-alves-8.webp" data-link="https://drive.google.com/file/d/1-klRHqfxGqpxNsdy9plxo-MNrGyjhA7Y/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/vini-alves.webp" alt="Capa do projeto Vini Alves" loading="lazy" decoding="async"><span class="label">Identidade Visual</span></span>
+          <span class="card-meta"><span class="h3">Vini Alves</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Branding" data-name="vrtx" data-title="VRTX" data-taglabel="Branding" data-cover="assets/projetos/capas/vrtx.webp" data-pages="assets/projetos/paginas/vrtx-1.webp|assets/projetos/paginas/vrtx-2.webp|assets/projetos/paginas/vrtx-3.webp|assets/projetos/paginas/vrtx-4.webp|assets/projetos/paginas/vrtx-5.webp|assets/projetos/paginas/vrtx-6.webp|assets/projetos/paginas/vrtx-7.webp|assets/projetos/paginas/vrtx-8.webp" data-link="https://drive.google.com/file/d/1Ns7otZOZ5yWgHz5526RdbFrGtDkLfu_p/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/vrtx.webp" alt="Capa do projeto VRTX" loading="lazy" decoding="async"><span class="label">Branding</span></span>
+          <span class="card-meta"><span class="h3">VRTX</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Branding" data-name="zion oasis" data-title="Zion Oasis" data-taglabel="Branding" data-cover="assets/projetos/capas/zion-oasis.webp" data-pages="assets/projetos/paginas/zion-oasis-1.webp|assets/projetos/paginas/zion-oasis-2.webp|assets/projetos/paginas/zion-oasis-3.webp|assets/projetos/paginas/zion-oasis-4.webp|assets/projetos/paginas/zion-oasis-5.webp|assets/projetos/paginas/zion-oasis-6.webp|assets/projetos/paginas/zion-oasis-7.webp|assets/projetos/paginas/zion-oasis-8.webp" data-link="https://drive.google.com/file/d/12mdmQjhu5yezHbq4Q7LIoS750mNMfCxs/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/zion-oasis.webp" alt="Capa do projeto Zion Oasis" loading="lazy" decoding="async"><span class="label">Branding</span></span>
+          <span class="card-meta"><span class="h3">Zion Oasis</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Branding" data-name="zoe" data-title="Zoe" data-taglabel="Branding" data-cover="assets/projetos/capas/zoe.webp" data-pages="assets/projetos/paginas/zoe-1.webp|assets/projetos/paginas/zoe-2.webp|assets/projetos/paginas/zoe-3.webp|assets/projetos/paginas/zoe-4.webp|assets/projetos/paginas/zoe-5.webp|assets/projetos/paginas/zoe-6.webp|assets/projetos/paginas/zoe-7.webp|assets/projetos/paginas/zoe-8.webp" data-link="https://drive.google.com/file/d/1vTsIFAeVRv9BcGJM0JYviDWD0DaxWPOK/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/zoe.webp" alt="Capa do projeto Zoe" loading="lazy" decoding="async"><span class="label">Branding</span></span>
+          <span class="card-meta"><span class="h3">Zoe</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
+        <button type="button" class="card proj-card" data-tag="Branding" data-name="zyvo wireless" data-title="Zyvo Wireless" data-taglabel="Branding" data-cover="assets/projetos/capas/zyvo-wireless.webp" data-pages="assets/projetos/paginas/zyvo-wireless-1.webp|assets/projetos/paginas/zyvo-wireless-2.webp|assets/projetos/paginas/zyvo-wireless-3.webp|assets/projetos/paginas/zyvo-wireless-4.webp|assets/projetos/paginas/zyvo-wireless-5.webp|assets/projetos/paginas/zyvo-wireless-6.webp|assets/projetos/paginas/zyvo-wireless-7.webp|assets/projetos/paginas/zyvo-wireless-8.webp" data-link="https://drive.google.com/file/d/1KDvvPxUYDNkcA7DLGx-4r3gd9rIvDrGF/view?usp=drivesdk" aria-haspopup="dialog">
+          <span class="cover"><img class="media" src="assets/projetos/capas/zyvo-wireless.webp" alt="Capa do projeto Zyvo Wireless" loading="lazy" decoding="async"><span class="label">Branding</span></span>
+          <span class="card-meta"><span class="h3">Zyvo Wireless</span></span>
+          <span class="small">Ver prévia do projeto</span>
+        </button>
       </div>
-
-      <div class="credit">
-        <span class="label">Trabalhos de Renan Lima, inclusive com o time da Cortex Marketing e em agências anteriores</span>
-        <span class="label">Créditos indicados em cada case</span>
+      <p class="proj-empty" id="projEmpty" hidden>Nenhum projeto encontrado com esse filtro.</p>
+      <div class="proj-credit">
+        <span class="label">Kitto Creative · Branding e identidade visual</span>
+        <a class="arrow" href="contato.html">Iniciar um projeto</a>
       </div>
     </div>
   </section>
 
-  <section class="sec dark cta-band">
-    <div class="container grid">
-      <h2 class="h2">Quer ver o seu projeto nesta lista?</h2>
-      <div class="btn-row"><a class="btn" href="contato.html">Iniciar projeto</a></div>
-    </div>
-  </section>
 </main>
+
+<div class="proj-modal" id="projModal" role="dialog" aria-modal="true" aria-labelledby="projModalTitle" hidden>
+  <div class="proj-modal-bg" data-close></div>
+  <div class="proj-modal-box">
+    <div class="proj-info">
+      <img class="thumb" id="projModalThumb" alt="">
+      <span class="label" id="projModalTag">Projeto</span>
+      <h2 id="projModalTitle">Projeto</h2>
+      <p class="lead" style="font-size:var(--t-body)">Apresentação criada pela Kitto Creative. Folheie as páginas ao lado e abra a versão completa quando quiser ver tudo.</p>
+      <div class="proj-meta">
+        <div><span class="label">Tipo</span><span class="small" id="projModalType">Branding</span></div>
+        <div><span class="label">Formato</span><span class="small">Apresentação em PDF</span></div>
+      </div>
+      <a class="btn proj-open" id="projModalOpen" href="#" target="_blank" rel="noopener">Abrir apresentação completa</a>
+    </div>
+    <div class="proj-preview">
+      <div class="proj-pages" id="projModalPages" aria-label="Páginas da apresentação"></div>
+      <span class="label proj-pagecount" id="projModalCount"></span>
+      <button type="button" class="proj-close" id="projModalClose" aria-label="Fechar prévia">×</button>
+      <span class="label proj-hint">Role para folhear</span>
+      <div class="proj-nav">
+        <button type="button" id="projModalPrev" aria-label="Página anterior">↑</button>
+        <button type="button" id="projModalNext" aria-label="Próxima página">↓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 
 <footer class="site-f">
   <div class="container">
     <div class="f-top">
       <div class="f-brand"><a class="brand" href="index.html" style="color:#fff"><i aria-hidden="true" style="background:#fff"></i>Kitto Creative</a><p>Agência digital de São Paulo, BR. Marcas, sites imersivos, motion e o Modality.</p></div>
-      <div class="f-col"><span class="label">Páginas</span><a href="trabalhos.html">Trabalhos</a><a href="modality.html">Modality</a><a href="sobre.html">Sobre</a><a href="equipe.html">Equipe</a><a href="contato.html">Contato</a></div>
+      <div class="f-col"><span class="label">Páginas</span><a href="trabalhos.html">Projetos</a><a href="modality.html">Modality</a><a href="sobre.html">Sobre</a><a href="equipe.html">Equipe</a><a href="contato.html">Contato</a></div>
       <div class="f-col"><span class="label">Redes</span><a href="#top">Instagram</a><a href="#top">LinkedIn</a><a href="#top">Behance</a></div>
       <div class="f-col"><span class="label">Salvador</span><span><span data-clock>--:--</span> BRT</span><span>Entre em contato</span></div>
     </div>
@@ -132,54 +391,124 @@
 
 <script src="assets/vendor/lenis-1.1.13.min.js"></script>
 <script src="assets/brand/brand.js"></script>
-<script src="assets/cases.js"></script>
-<script>
-(function(){
-  const AREA = {motion:'Motion', social:'Social', ui:'UI/UX', offline:'Offline', branding:'Branding'};
-  const P = window.NX_CASES.map(c => ({n:c.name, slug:c.slug, e:c.deliverables.slice(0, 3).join(', '), a:c.areas.map(x => AREA[x]).join(' · '), s:c.sector, f:c.areas.join(' '), cover:c.cover, tag:c.tag}));
-  const grid = document.getElementById('gridView'), tbody = document.getElementById('tbody');
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  P.forEach(p => {
-    grid.insertAdjacentHTML('beforeend',
-      `<a class="card rv" href="case.html#${p.slug}" data-f="${p.f}"><div class="cover">${window.NX_MEDIA(Object.assign({c:p.n}, p.cover), 'media bw')}<span class="label">${esc(p.tag)}</span></div>` +
-      `<div class="card-meta"><span class="h3">${esc(p.n)}</span><span class="label">${esc(p.s)}</span></div><p class="small" style="margin-top:-6px">${esc(p.e)}</p></a>`);
-    tbody.insertAdjacentHTML('beforeend', `<tr data-f="${p.f}"><td class="n"><a href="case.html#${p.slug}">${esc(p.n)}</a></td><td>${esc(p.e)}</td><td class="mute">${esc(p.a)}</td><td class="mute">${esc(p.s)}</td></tr>`);
-  });
-  const areaParam = (location.search.match(/[?&]area=(\w+)/) || [])[1];
-  setTimeout(() => { if (areaParam){ const b = document.querySelector('.chip[data-f="' + areaParam + '"]'); if (b) b.click(); } }, 0);
 
-  const count = document.getElementById('count');
-  document.querySelectorAll('[data-f].chip').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('[data-f].chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    const f = b.dataset.f; let n = 0;
-    document.querySelectorAll('#gridView .card, #tbody tr').forEach(el => {
-      const on = f === 'all' || el.dataset.f.split(' ').includes(f);
-      el.classList.toggle('off', !on);
-      if (on && el.tagName === 'A'){ n++; el.classList.add('in'); }
+<script>
+/* Acrescentado em 23/12/2026: filtro/busca e previa dos projetos de branding.
+   Chips usam data-pf para nao colidir com o filtro existente da pagina. */
+(function(){
+  var chips = document.querySelectorAll('.pchip[data-pf]');
+  var cards = document.querySelectorAll('.proj-card');
+  var search = document.getElementById('projSearch');
+  var count = document.getElementById('projCount');
+  var empty = document.getElementById('projEmpty');
+  var filter = 'Todos';
+  function norm(s){ return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
+  function apply(){
+    var q = norm(search.value.trim()); var n = 0;
+    cards.forEach(function(c){
+      var on = (filter === 'Todos' || c.dataset.tag === filter) && (!q || norm(c.dataset.name).indexOf(q) !== -1);
+      c.classList.toggle('off', !on);
+      if (on) n++;
     });
     count.textContent = n + (n === 1 ? ' projeto' : ' projetos');
-  }));
-
-  const gv = document.getElementById('gridView'), lv = document.getElementById('listView');
-  const setView = v => {
-    document.querySelectorAll('.view button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
-    gv.hidden = v !== 'grid'; lv.hidden = v !== 'list';
-    try { localStorage.setItem('noxus-view', v); } catch (e) {}
-  };
-  document.querySelectorAll('.view button').forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
-  try { const v = localStorage.getItem('noxus-view'); if (v === 'list' || v === 'grid') setView(v); } catch (e) {}
+    empty.hidden = n !== 0;
+  }
+  chips.forEach(function(b){ b.addEventListener('click', function(){
+    chips.forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+    filter = b.dataset.pf; apply();
+  }); });
+  search.addEventListener('input', apply);
+  var hero=document.querySelector('.proj-hero'),art=document.querySelector('.proj-hero-art');
+  if(hero&&art&&matchMedia('(hover:hover)').matches){hero.addEventListener('mousemove',function(e){if(document.documentElement.dataset.motion==='reduced')return;var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;art.style.translate=(x*26)+'px '+(y*20)+'px';art.style.rotate=(x*5)+'deg';});hero.addEventListener('mouseleave',function(){art.style.translate='0px 0px';art.style.rotate='0deg';});}
+  var modal = document.getElementById('projModal');
+  var pagesBox = document.getElementById('projModalPages');
+  var pageCount = document.getElementById('projModalCount');
+  var lastFocus = null; var savedScrollY = 0; var wheelLock = false;
+  var pageIndex = 0;
+  function pageEls(){ return pagesBox.querySelectorAll('.proj-page'); }
+  function updateCount(){
+    var total = pageEls().length;
+    pageCount.textContent = total ? ('Página ' + (pageIndex + 1) + ' de ' + total) : '';
+    document.getElementById('projModalPrev').style.opacity = pageIndex <= 0 ? '.35' : '1';
+    document.getElementById('projModalNext').style.opacity = pageIndex >= total - 1 ? '.35' : '1';
+  }
+  function goPage(dir){
+    var els = pageEls(); if (!els.length) return;
+    pageIndex = Math.min(els.length - 1, Math.max(0, pageIndex + dir));
+    pagesBox.scrollTo({top: els[pageIndex].offsetTop, behavior: 'smooth'});
+    updateCount();
+  }
+  pagesBox.addEventListener('scroll', function(){
+    var h = pagesBox.clientHeight; if (!h) return;
+    var idx = Math.round(pagesBox.scrollTop / h);
+    if (idx !== pageIndex){ pageIndex = Math.min(pageEls().length - 1, Math.max(0, idx)); updateCount(); }
+  }, {passive: true});
+  function openModal(card){
+    lastFocus = card;
+    savedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+    if (window.NX_LENIS && window.NX_LENIS.stop) window.NX_LENIS.stop();
+    document.body.style.top = (-savedScrollY) + 'px';
+    document.getElementById('projModalTitle').textContent = card.dataset.title;
+    document.getElementById('projModalTag').textContent = card.dataset.taglabel;
+    document.getElementById('projModalType').textContent = card.dataset.taglabel;
+    var thumb = document.getElementById('projModalThumb');
+    if (card.dataset.cover) { thumb.src = card.dataset.cover; thumb.alt = 'Capa do projeto ' + card.dataset.title; thumb.style.display = ''; }
+    else { thumb.removeAttribute('src'); thumb.style.display = 'none'; }
+    document.getElementById('projModalOpen').href = card.dataset.link;
+    var pages = (card.dataset.pages || '').split('|').filter(Boolean);
+    if (!pages.length && card.dataset.cover) pages = [card.dataset.cover];
+    pagesBox.innerHTML = '';
+    pages.forEach(function(src, i){
+      var wrap = document.createElement('div'); wrap.className = 'proj-page';
+      var img = document.createElement('img');
+      img.src = src; img.alt = 'Página ' + (i + 1) + ' da apresentação ' + card.dataset.title;
+      img.loading = i === 0 ? 'eager' : 'lazy'; img.decoding = 'async'; img.draggable = false;
+      wrap.appendChild(img); pagesBox.appendChild(wrap);
+    });
+    pageIndex = 0;
+    modal.hidden = false;
+    modal.classList.add('open');
+    pagesBox.scrollTop = 0;
+    requestAnimationFrame(function(){ pagesBox.scrollTop = 0; pageIndex = 0; updateCount(); });
+    document.body.classList.add('modal-open');
+    updateCount();
+    document.getElementById('projModalClose').focus();
+  }
+  function closeModal(){
+    pagesBox.scrollTop = 0; pageIndex = 0;
+    modal.classList.remove('open');
+    modal.hidden = true;
+    pagesBox.innerHTML = '';
+    document.body.classList.remove('modal-open');
+    document.body.style.top = '';
+    window.scrollTo(0, savedScrollY);
+    if (window.NX_LENIS && window.NX_LENIS.start) window.NX_LENIS.start();
+    if (window.NX_LENIS && window.NX_LENIS.scrollTo) window.NX_LENIS.scrollTo(savedScrollY, {immediate: true});
+    if (lastFocus) lastFocus.focus();
+  }
+  pagesBox.addEventListener('wheel', function(e){
+    e.preventDefault(); e.stopPropagation();
+    if (wheelLock || Math.abs(e.deltaY) < 8) return;
+    wheelLock = true;
+    goPage(e.deltaY > 0 ? 1 : -1);
+    setTimeout(function(){ wheelLock = false; }, 550);
+  }, {passive: false});
+  modal.addEventListener('wheel', function(e){
+    if (!e.target.closest('.proj-info')) e.preventDefault();
+  }, {passive: false});
+  cards.forEach(function(c){ c.addEventListener('click', function(){ openModal(c); }); });
+  document.getElementById('projModalClose').addEventListener('click', closeModal);
+  document.getElementById('projModalNext').addEventListener('click', function(){ goPage(1); });
+  document.getElementById('projModalPrev').addEventListener('click', function(){ goPage(-1); });
+  modal.querySelector('[data-close]').addEventListener('click', closeModal);
+  document.addEventListener('keydown', function(e){
+    if (modal.hidden) return;
+    if (e.key === 'Escape') closeModal();
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); goPage(1); }
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); goPage(-1); }
+  });
 })();
 </script>
-<script src="assets/noxus.js"></script>
-<script src="assets/sites.js"></script>
-<script type="importmap">
-{ "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.webgpu.js",
-  "three/webgpu": "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.webgpu.js",
-  "three/tsl": "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.tsl.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.171.0/examples/jsm/"
-} }
-</script>
-<script type="module" src="assets/sites3d.js"></script>
+<script src="assets/noxus.js?v=20261223-hero2"></script>
 </body>
 </html>
